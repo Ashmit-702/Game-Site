@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATTACK — Games &amp; Gaming Gear</title>
+<meta name="description" content="ATTACK — a modern storefront for games and gaming components. Curated gear, precision specs, fast checkout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --ink:#12141a;
+  --panel:#1a1d27;
+  --panel-soft:#22252f;
+  --paper:#f4f3ee;
+  --paper-dim:#e9e7dc;
+  --paper-card:#fbfaf6;
+  --scarlet:#e8402c;
+  --scarlet-deep:#c22f1d;
+  --azure:#3d5a80;
+  --azure-soft:#6e87a8;
+  --steel:#6b7280;
+  --gold:#c9a24b;
+  --line:rgba(18,20,26,0.13);
+  --line-soft:rgba(18,20,26,0.07);
+  --line-dark:rgba(255,255,255,0.12);
+  --shadow-soft:0 8px 26px rgba(18,20,26,0.10);
+  --shadow-lift:0 20px 44px rgba(18,20,26,0.20);
+  --radius:3px;
+  --sidebar-w:260px;
+  --font-display:'Space Grotesk', 'Arial Narrow', sans-serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --font-mono:'JetBrains Mono', 'Courier New', monospace;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+}
+body{font-family:var(--font-body); background:var(--paper); color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+input,select{font-family:inherit;}
+:focus-visible{outline:2px solid var(--scarlet); outline-offset:3px;}
+.wrap{max-width:1320px; margin:0 auto; padding:0 32px;}
+.eyebrow{font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.13em; font-size:11px; color:var(--scarlet); display:flex; align-items:center; gap:10px; font-weight:500;}
+.eyebrow::before{content:''; width:9px; height:9px; border:1.4px solid var(--scarlet); transform:rotate(45deg); flex-shrink:0;}
+.eyebrow.on-dark{color:#ff8065;}
+.eyebrow.on-dark::before{border-color:#ff8065;}
+.disp{font-family:var(--font-display); letter-spacing:-0.01em;}
+.mono{font-family:var(--font-mono);}
+.reticle{position:relative; display:inline-flex; align-items:center; justify-content:center;}
+.reticle svg{width:100%; height:100%;}
+
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:15px 30px; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; font-weight:600; font-family:var(--font-display); border:1.5px solid var(--ink); border-radius:var(--radius); position:relative; overflow:hidden; transition:color .35s ease, transform .2s ease; white-space:nowrap;}
+.btn span{position:relative; z-index:2; display:flex; align-items:center; gap:8px;}
+.btn::before{content:''; position:absolute; inset:0; background:var(--ink); transform:translateY(101%); transition:transform .38s cubic-bezier(.65,0,.35,1); z-index:1;}
+.btn:hover::before{transform:translateY(0);}
+.btn:hover{color:var(--paper);}
+.btn-primary{background:var(--scarlet); border-color:var(--scarlet); color:#fff;}
+.btn-primary::before{background:var(--scarlet-deep);}
+.btn-primary:hover{color:#fff;}
+.btn-ghost{border-color:rgba(255,255,255,0.35); color:#fff;}
+.btn-ghost::before{background:#fff;}
+.btn-ghost:hover{color:var(--ink);}
+.btn-sm{padding:10px 18px; font-size:11.5px;}
+.btn:disabled{opacity:0.45; cursor:not-allowed;}
+.btn:disabled:hover{color:inherit;}
+.btn:disabled::before{transform:translateY(101%) !important;}
+.magnetic{transition:transform .15s ease-out;}
+
+/* ============ HEADER ============ */
+header{position:sticky; top:0; z-index:70; background:rgba(244,243,238,0.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.nav{display:flex; align-items:center; justify-content:space-between; height:76px; gap:20px;}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-size:22px; font-weight:700; letter-spacing:0.02em;}
+.brand .mark{width:30px; height:30px; color:var(--scarlet); flex-shrink:0;}
+.nav-links{display:flex; gap:30px; align-items:center;}
+.nav-links a{font-size:13px; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; font-family:var(--font-display); position:relative; padding:4px 0; color:var(--ink);}
+.nav-links a::after{content:''; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--scarlet); transition:width .3s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:6px;}
+.icon-btn{position:relative; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:background .25s ease;}
+.icon-btn:hover{background:var(--line-soft);}
+.icon-btn svg{width:19px; height:19px;}
+.badge-count{position:absolute; top:1px; right:1px; background:var(--scarlet); color:#fff; font-family:var(--font-mono); font-size:9.5px; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center; transform:scale(0); transition:transform .3s cubic-bezier(.34,1.56,.64,1); font-weight:700;}
+.badge-count.show{transform:scale(1);}
+.hamburger{display:none; width:40px; height:40px; align-items:center; justify-content:center;}
+.hamburger svg{width:22px; height:22px;}
+.search-wrap{position:relative; display:flex; align-items:center;}
+.search-input{width:0; opacity:0; padding:0; border:none; background:var(--paper-dim); border-radius:100px; font-size:13px; transition:width .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease, padding .35s ease; height:40px;}
+.search-wrap.open .search-input{width:230px; opacity:1; padding:0 16px;}
+.search-results{position:absolute; top:50px; right:0; width:340px; max-height:400px; overflow-y:auto; background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-lift); opacity:0; pointer-events:none; transform:translateY(-8px); transition:all .25s ease; z-index:80;}
+.search-results.show{opacity:1; pointer-events:auto; transform:translateY(0);}
+.sr-item{display:flex; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line-soft); align-items:center;}
+.sr-item:hover{background:var(--paper-dim);}
+.sr-visual{width:44px; height:44px; background:var(--ink); border-radius:2px; overflow:hidden; flex-shrink:0;}
+.pv-svg{width:100%; height:100%; display:block;}
+.pv-img{width:100%; height:100%; display:block; object-fit:cover;}
+.sr-visual img, .sr-visual .pv-svg{width:100%; height:100%; object-fit:cover;}
+.sr-name{font-size:13px; font-weight:600;}
+.sr-cat{font-size:10.5px; color:var(--steel); font-family:var(--font-mono); text-transform:uppercase;}
+.sr-price{margin-left:auto; font-family:var(--font-mono); font-size:12.5px; font-weight:700;}
+.sr-empty{padding:26px 16px; text-align:center; font-size:12.5px; color:var(--steel);}
+
+/* ============ HERO ============ */
+.hero{position:relative; background:var(--ink); color:#fff; overflow:hidden;}
+.hero-grid-bg{position:absolute; inset:0; opacity:0.5; background-image:linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse 70% 60% at 65% 40%, #000 40%, transparent 90%);}
+.hero .wrap{position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; gap:40px; min-height:82vh; padding-top:56px; padding-bottom:56px;}
+.hero-title{font-size:clamp(44px,6.4vw,84px); font-weight:700; line-height:0.96; margin:22px 0 22px; text-transform:uppercase;}
+.hero-title .out{-webkit-text-stroke:1.5px rgba(255,255,255,0.85); color:transparent;}
+.hero-title .fill{color:var(--scarlet);}
+.hero-sub{font-size:16px; color:rgba(255,255,255,0.68); max-width:44ch; margin-bottom:34px; line-height:1.7;}
+.hero-ctas{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+.hero-meta{display:flex; gap:36px; margin-top:52px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.14); flex-wrap:wrap;}
+.hero-meta div{font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.07em; color:rgba(255,255,255,0.5); text-transform:uppercase;}
+.hero-meta b{display:block; font-family:var(--font-display); font-size:24px; font-weight:700; color:#fff; margin-bottom:3px; text-transform:none; letter-spacing:0;}
+.hero-art{position:absolute; right:6%; top:50%; transform:translateY(-50%); width:38%; display:flex; align-items:center; justify-content:center; height:auto;}
+.hero-art .reticle-big{width:min(100%,440px); animation:pulseRet 4.5s ease-in-out infinite;}
+@keyframes pulseRet{0%,100%{transform:scale(1); opacity:0.9;} 50%{transform:scale(1.035); opacity:1;}}
+.hero-spin{position:absolute; width:520px; height:520px; border:1px dashed rgba(255,255,255,0.1); border-radius:50%; animation:spin 50s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hero-scroll{position:absolute; bottom:26px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:8px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; color:rgba(255,255,255,0.5); text-transform:uppercase; z-index:2;}
+.hero-scroll .line{width:1px; height:34px; background:rgba(255,255,255,0.3); position:relative; overflow:hidden;}
+.hero-scroll .line::after{content:''; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--scarlet); animation:scrolldown 2s ease-in-out infinite;}
+@keyframes scrolldown{0%{top:-100%;} 60%{top:100%;} 100%{top:100%;}}
+
+/* ============ TICKER ============ */
+.ticker{background:var(--scarlet); color:#fff; overflow:hidden; padding:12px 0; border-bottom:1px solid rgba(0,0,0,0.1);}
+.ticker-track{display:flex; gap:44px; width:max-content; animation:marquee 30s linear infinite;}
+.ticker-track span{font-family:var(--font-mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; display:flex; align-items:center; gap:44px; white-space:nowrap; font-weight:500;}
+.ticker-track span::after{content:'◆'; opacity:0.55; font-size:9px;}
+@keyframes marquee{from{transform:translateX(0);} to{transform:translateX(-50%);}}
+
+/* ============ CATEGORY SPLIT ============ */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--ink);}
+.split-panel{position:relative; padding:70px 48px; color:#fff; min-height:280px; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; transition:padding .4s ease;}
+.split-panel:hover{padding-left:58px;}
+.split-panel.games{background:linear-gradient(135deg, #1c2733, #12141a 65%);}
+.split-panel.components{background:linear-gradient(135deg, #241a1a, #12141a 65%);}
+.split-panel .sp-icon{position:absolute; top:36px; right:36px; width:60px; height:60px; opacity:0.18; transition:opacity .4s ease, transform .4s ease;}
+.split-panel:hover .sp-icon{opacity:0.32; transform:rotate(8deg) scale(1.08);}
+.split-panel .sp-eyebrow{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:rgba(255,255,255,0.55); margin-bottom:10px;}
+.split-panel h3{font-family:var(--font-display); font-size:clamp(28px,3.2vw,42px); font-weight:700; text-transform:uppercase; margin-bottom:14px; line-height:1.05;}
+.split-panel p{color:rgba(255,255,255,0.6); font-size:13.5px; max-width:36ch; margin-bottom:22px;}
+.split-panel .sp-link{display:inline-flex; align-items:center; gap:8px; font-family:var(--font-display); font-size:13px; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; color:var(--scarlet);}
+.split-panel .sp-link svg{width:14px; height:14px; transition:transform .3s ease;}
+.split-panel:hover .sp-link svg{transform:translateX(5px);}
+
+/* ============ SECTION ============ */
+.section{padding:100px 0;}
+.section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:44px; gap:24px; flex-wrap:wrap;}
+.section-title{font-family:var(--font-display); font-size:clamp(30px,4vw,44px); font-weight:700; letter-spacing:-0.01em; margin-top:12px; text-transform:uppercase;}
+.section-note{max-width:36ch; font-size:14px; color:var(--steel); line-height:1.7;}
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* ============ SHOP LAYOUT + SIDEBAR ============ */
+.shop-layout{display:grid; grid-template-columns:var(--sidebar-w) 1fr; gap:34px; align-items:start;}
+.sidebar{position:sticky; top:96px; background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); padding:24px 22px; display:flex; flex-direction:column; gap:26px;}
+.sb-section h4{font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--steel); margin-bottom:12px;}
+.sb-list{display:flex; flex-direction:column; gap:6px;}
+.sb-btn{text-align:left; padding:9px 12px; border-radius:4px; font-size:13px; color:var(--ink-soft, var(--steel)); transition:all .2s ease; display:flex; justify-content:space-between; align-items:center;}
+.sb-btn:hover{background:var(--paper-dim);}
+.sb-btn.active{background:var(--ink); color:#fff; font-weight:600;}
+.sb-btn .cnt{font-family:var(--font-mono); font-size:10.5px; opacity:0.6;}
+.sb-reset{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; color:var(--scarlet); text-decoration:underline; text-underline-offset:3px; align-self:flex-start;}
+.shop-main{min-width:0;}
+.filter-bar{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; box-shadow:var(--shadow-soft);}
+.result-count{font-family:var(--font-mono); font-size:11px; color:var(--steel); text-transform:uppercase; letter-spacing:0.05em;}
+.select-wrap{position:relative;}
+.select-wrap::after{content:'⌄'; position:absolute; right:12px; top:50%; transform:translateY(-50%); pointer-events:none; font-size:13px;}
+select{appearance:none; background:var(--paper-card); border:1px solid var(--line); border-radius:100px; padding:9px 32px 9px 16px; font-size:11.5px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.03em;}
+.mobile-filter-btn{display:none;}
+
+/* ============ PRODUCT GRID ============ */
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.card{background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); position:relative; cursor:pointer; transition:box-shadow .4s ease, border-color .4s ease; transform-style:preserve-3d; will-change:transform; display:flex; flex-direction:column; overflow:hidden; opacity:0; transform:translateY(16px); animation:cardIn .55s cubic-bezier(.2,.7,.2,1) forwards;}
+@keyframes cardIn{to{opacity:1; transform:translateY(0);}}
+.card:hover{box-shadow:var(--shadow-lift); border-color:transparent;}
+.card-visual{aspect-ratio:1/0.92; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; border-bottom:1px solid var(--line); background:var(--ink);}
+.card-visual img, .card-visual .pv-svg{width:100%; height:100%; object-fit:cover; transition:transform .5s cubic-bezier(.2,.7,.2,1);}
+.card:hover .card-visual img, .card:hover .card-visual .pv-svg{transform:scale(1.08);}
+.corner{position:absolute; width:20px; height:20px; border-color:var(--scarlet); opacity:0; transition:opacity .3s ease, transform .3s ease; z-index:2;}
+.corner.tl{top:10px; left:10px; border-top:2px solid; border-left:2px solid; transform:translate(-6px,-6px);}
+.corner.tr{top:10px; right:10px; border-top:2px solid; border-right:2px solid; transform:translate(6px,-6px);}
+.corner.bl{bottom:10px; left:10px; border-bottom:2px solid; border-left:2px solid; transform:translate(-6px,6px);}
+.corner.br{bottom:10px; right:10px; border-bottom:2px solid; border-right:2px solid; transform:translate(6px,6px);}
+.card:hover .corner{opacity:1; transform:translate(0,0);}
+.card-badge{position:absolute; top:12px; left:12px; font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.07em; padding:5px 10px; border-radius:2px; z-index:3; font-weight:700; color:#fff;}
+.card-badge.new{background:var(--azure);}
+.card-badge.best{background:var(--gold); color:var(--ink);}
+.card-badge.limited{background:var(--scarlet);}
+.wish-btn{position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.12); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:3; transition:all .25s ease;}
+.wish-btn:hover{background:rgba(255,255,255,0.25);}
+.wish-btn svg{width:16px; height:16px; color:#fff; transition:all .2s ease;}
+.wish-btn.active svg{color:var(--scarlet); fill:var(--scarlet);}
+.stock-tag{position:absolute; bottom:10px; left:12px; font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(255,255,255,0.55); z-index:3;}
+.stock-tag.low{color:#ffb84d;}
+.quick-add{position:absolute; bottom:10px; right:10px; width:38px; height:38px; border-radius:50%; background:var(--scarlet); color:#fff; display:flex; align-items:center; justify-content:center; opacity:0; transform:translateY(10px) scale(0.85); transition:all .3s cubic-bezier(.2,.7,.2,1); z-index:3;}
+.card:hover .quick-add{opacity:1; transform:translateY(0) scale(1);}
+.quick-add:hover{background:var(--scarlet-deep);}
+.quick-add svg{width:16px; height:16px;}
+.card-body{padding:16px 17px 18px; display:flex; flex-direction:column; gap:6px; flex:1;}
+.card-cat{font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--azure); display:flex; align-items:center; gap:6px;}
+.card-cat.is-comp{color:var(--steel);}
+.card-name{font-family:var(--font-display); font-size:17px; font-weight:600; line-height:1.25;}
+.card-rating{display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--steel);}
+.stars{color:var(--gold); font-size:11px; letter-spacing:1px;}
+.card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:10px;}
+.card-price{font-family:var(--font-mono); font-size:15px; font-weight:700; color:var(--ink);}
+.compare-check{display:flex; align-items:center; gap:6px; font-size:10.5px; font-family:var(--font-mono); color:var(--steel); text-transform:uppercase;}
+.compare-check input{accent-color:var(--azure); width:13px; height:13px;}
+.empty-state{grid-column:1/-1; text-align:center; padding:80px 20px; color:var(--steel);}
+.empty-state svg{width:52px; height:52px; margin:0 auto 18px; color:var(--line);}
+.empty-state h3{font-family:var(--font-display); font-size:22px; color:var(--ink); margin-bottom:8px; font-weight:700; text-transform:uppercase;}
+
+/* skeleton */
+.shimmer{background:linear-gradient(90deg, var(--line-soft) 25%, rgba(255,255,255,0.7) 50%, var(--line-soft) 75%); background-size:200% 100%; animation:shimmer 1.4s infinite;}
+@keyframes shimmer{0%{background-position:200% 0;} 100%{background-position:-200% 0;}}
+.skel-card{background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+.skel-visual{aspect-ratio:1/0.92;}
+.skel-line{height:11px; margin:14px 17px 0; border-radius:2px;}
+.skel-line.w60{width:60%;}
+.skel-line.w80{width:80%;}
+.skel-line.w40{width:40%; margin-bottom:16px;}
+
+/* compare bar */
+.compare-bar{position:fixed; bottom:0; left:0; right:0; background:var(--ink); color:#fff; z-index:90; padding:16px 0; transform:translateY(100%); transition:transform .4s cubic-bezier(.2,.8,.2,1); box-shadow:0 -10px 30px rgba(0,0,0,0.2);}
+.compare-bar.show{transform:translateY(0);}
+.compare-bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+.compare-slots{display:flex; gap:10px; align-items:center;}
+.compare-slot{width:44px; height:44px; border:1px dashed rgba(255,255,255,0.25); border-radius:2px; display:flex; align-items:center; justify-content:center; position:relative; background:rgba(255,255,255,0.04); overflow:hidden;}
+.compare-slot.filled{border-style:solid; border-color:var(--azure);}
+.compare-slot img, .compare-slot .pv-svg{width:100%; height:100%; object-fit:cover;}
+.compare-slot .x{position:absolute; top:-7px; right:-7px; width:16px; height:16px; background:var(--scarlet); border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.compare-slot .x svg{width:9px; height:9px;}
+.compare-label{font-family:var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(255,255,255,0.55);}
+
+/* ============ FEATURE BAND ============ */
+.band{background:var(--panel); color:#fff; padding:90px 0;}
+.feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line-dark); border:1px solid var(--line-dark);}
+.feat{background:var(--panel); padding:34px 28px; transition:background .3s ease;}
+.feat:hover{background:var(--panel-soft);}
+.feat svg{width:26px; height:26px; color:var(--scarlet); margin-bottom:18px;}
+.feat h4{font-family:var(--font-display); font-size:16px; text-transform:uppercase; margin-bottom:8px; letter-spacing:0.02em;}
+.feat p{font-size:12.5px; color:rgba(255,255,255,0.55); line-height:1.6;}
+
+/* ============ STORY / SPECS BAND ============ */
+.story{padding:100px 0; background:var(--paper);}
+.story-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center;}
+.story-grid h2{font-family:var(--font-display); font-size:clamp(30px,3.6vw,42px); font-weight:700; text-transform:uppercase; margin:16px 0 20px; line-height:1.1;}
+.story-grid p{color:var(--steel); font-size:14.5px; line-height:1.8; margin-bottom:14px; max-width:48ch;}
+.story-stats{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); border:1px solid var(--line); margin-top:28px;}
+.story-stat{background:var(--paper); padding:22px;}
+.story-stat b{display:block; font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--scarlet);}
+.story-stat span{font-family:var(--font-mono); font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--steel);}
+.story-visual{background:var(--ink); border-radius:4px; padding:36px; color:#fff;}
+.spec-row{display:flex; justify-content:space-between; padding:13px 0; border-bottom:1px solid rgba(255,255,255,0.1); font-family:var(--font-mono); font-size:12.5px;}
+.spec-row span:first-child{color:rgba(255,255,255,0.5); text-transform:uppercase; letter-spacing:0.05em; font-size:10.5px;}
+.spec-row:last-child{border-bottom:none;}
+
+/* ============ NEWSLETTER ============ */
+.news{background:var(--paper-dim); padding:90px 0; text-align:center;}
+.news h2{font-family:var(--font-display); font-size:clamp(28px,3.6vw,40px); font-weight:700; margin:16px 0 14px; text-transform:uppercase;}
+.news p{color:var(--steel); font-size:14px; margin-bottom:30px;}
+.news-form{display:flex; max-width:440px; margin:0 auto; border:1.5px solid var(--ink); border-radius:100px; overflow:hidden; background:var(--paper-card);}
+.news-form input{flex:1; border:none; background:none; padding:14px 20px; font-size:14px; outline:none;}
+.news-form button{padding:14px 26px; background:var(--ink); color:var(--paper); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; font-weight:700; font-family:var(--font-display); transition:background .25s;}
+.news-form button:hover{background:var(--scarlet);}
+.news-note{margin-top:14px; font-size:11px; color:var(--steel); font-family:var(--font-mono); opacity:0; height:0; transition:opacity .3s;}
+.news-note.show{opacity:1; height:auto;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--ink); color:rgba(255,255,255,0.65); padding:70px 0 26px;}
+.foot-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.12);}
+.foot-brand .brand{color:#fff;}
+.foot-brand p{margin-top:16px; font-size:13px; line-height:1.7; max-width:32ch; color:rgba(255,255,255,0.5);}
+.foot-social{display:flex; gap:10px; margin-top:22px;}
+.foot-social a{width:34px; height:34px; border:1px solid rgba(255,255,255,0.2); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:all .25s; font-size:10px; font-family:var(--font-mono);}
+.foot-social a:hover{background:#fff; color:var(--ink); border-color:#fff;}
+.foot-col h4{font-family:var(--font-display); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#fff; margin-bottom:18px;}
+.foot-col a{display:block; font-size:13.5px; margin-bottom:12px; color:rgba(255,255,255,0.6); transition:color .2s;}
+.foot-col a:hover{color:#fff;}
+.foot-bottom{display:flex; justify-content:space-between; padding-top:24px; font-size:11.5px; color:rgba(255,255,255,0.4); flex-wrap:wrap; gap:10px;}
+
+/* ============ TOAST ============ */
+.toast-wrap{position:fixed; bottom:26px; left:50%; transform:translateX(-50%); z-index:200; display:flex; flex-direction:column; gap:10px; align-items:center;}
+.toast{background:var(--ink); color:#fff; padding:14px 22px; border-radius:100px; font-size:13px; display:flex; align-items:center; gap:10px; box-shadow:var(--shadow-lift); animation:toastIn .4s cubic-bezier(.2,.8,.2,1), toastOut .4s ease 2.6s forwards;}
+.toast svg{width:15px; height:15px; color:var(--scarlet); flex-shrink:0;}
+@keyframes toastIn{from{opacity:0; transform:translateY(16px) scale(0.9);} to{opacity:1; transform:translateY(0) scale(1);}}
+@keyframes toastOut{to{opacity:0; transform:translateY(-10px) scale(0.92);}}
+
+/* ============ OVERLAY / DRAWER ============ */
+.overlay{position:fixed; inset:0; background:rgba(18,20,26,0.6); backdrop-filter:blur(3px); z-index:100; opacity:0; pointer-events:none; transition:opacity .4s ease;}
+.overlay.open{opacity:1; pointer-events:auto;}
+.drawer{position:fixed; top:0; right:0; height:100%; width:min(440px,100vw); background:var(--paper); z-index:101; display:flex; flex-direction:column; transform:translateX(100%); transition:transform .45s cubic-bezier(.2,.8,.2,1); box-shadow:-10px 0 40px rgba(0,0,0,0.15);}
+.drawer.open{transform:translateX(0);}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; padding:24px 26px; border-bottom:1px solid var(--line);}
+.drawer-head h3{font-family:var(--font-display); font-size:21px; font-weight:700; text-transform:uppercase;}
+.close-btn{width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .2s;}
+.close-btn:hover{background:var(--line-soft);}
+.close-btn svg{width:16px; height:16px;}
+.drawer-body{flex:1; overflow-y:auto; padding:10px 26px;}
+.cart-item{display:flex; gap:14px; padding:20px 0; border-bottom:1px solid var(--line-soft);}
+.cart-item-visual{width:76px; height:76px; background:var(--ink); flex-shrink:0; border-radius:var(--radius); overflow:hidden;}
+.cart-item-visual img, .cart-item-visual .pv-svg{width:100%; height:100%; object-fit:cover;}
+.cart-item-info{flex:1; display:flex; flex-direction:column; gap:4px;}
+.cart-item-top{display:flex; justify-content:space-between; gap:10px;}
+.cart-item-name{font-family:var(--font-display); font-size:14.5px; font-weight:600;}
+.cart-item-meta{font-size:11px; color:var(--steel); font-family:var(--font-mono);}
+.cart-item-bottom{display:flex; align-items:center; justify-content:space-between; margin-top:6px;}
+.qty-stepper{display:flex; align-items:center; border:1px solid var(--line); border-radius:100px; overflow:hidden;}
+.qty-stepper button{width:26px; height:26px; display:flex; align-items:center; justify-content:center; font-size:14px; transition:background .2s;}
+.qty-stepper button:hover{background:var(--line-soft);}
+.qty-stepper span{width:26px; text-align:center; font-family:var(--font-mono); font-size:12px;}
+.item-price{font-family:var(--font-mono); font-size:13px; font-weight:700;}
+.remove-btn{font-size:11px; color:var(--scarlet); text-decoration:underline; text-underline-offset:2px; font-family:var(--font-mono);}
+.move-btn{font-size:11px; color:var(--azure); text-decoration:underline; text-underline-offset:2px; font-family:var(--font-mono);}
+.drawer-foot{padding:22px 26px 28px; border-top:1px solid var(--line);}
+.sum-row{display:flex; justify-content:space-between; font-size:13px; color:var(--steel); margin-bottom:8px;}
+.sum-row.total{font-size:16px; color:var(--ink); font-weight:700; font-family:var(--font-mono); margin-top:12px; padding-top:12px; border-top:1px dashed var(--line);}
+.cart-empty{text-align:center; padding:60px 10px; color:var(--steel);}
+.cart-empty svg{width:48px; height:48px; margin:0 auto 16px; color:var(--line);}
+.cart-empty h4{font-family:var(--font-display); font-size:18px; color:var(--ink); margin-bottom:6px; font-weight:700; text-transform:uppercase;}
+
+/* PRODUCT MODAL + GALLERY */
+.modal{position:fixed; top:50%; left:50%; transform:translate(-50%,-48%); width:min(980px,92vw); max-height:88vh; background:var(--paper-card); z-index:102; border-radius:4px; display:grid; grid-template-columns:1fr 1fr; opacity:0; pointer-events:none; transition:opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); overflow:hidden; box-shadow:var(--shadow-lift);}
+.modal.open{opacity:1; pointer-events:auto; transform:translate(-50%,-50%);}
+.modal-gallery{background:var(--ink); display:flex; flex-direction:column; padding:26px; position:relative;}
+.modal-close{position:absolute; top:18px; right:18px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; z-index:5; color:#fff;}
+.mg-main{position:relative; aspect-ratio:1/1; border-radius:4px; overflow:hidden; background:#000;}
+.mg-main img, .mg-main .pv-svg{width:100%; height:100%; object-fit:cover;}
+#mgMainImg{width:100%; height:100%; transition:opacity .25s ease;}
+.mg-arrow{position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.15); backdrop-filter:blur(4px); color:#fff; display:flex; align-items:center; justify-content:center; font-size:18px; z-index:4;}
+.mg-arrow:hover{background:rgba(255,255,255,0.3);}
+.mg-arrow.left{left:12px;}
+.mg-arrow.right{right:12px;}
+.mg-thumbs{display:flex; gap:8px; margin-top:14px;}
+.mg-thumb{width:100%; aspect-ratio:1/1; border-radius:3px; overflow:hidden; border:2px solid transparent; cursor:pointer; opacity:0.55; transition:all .2s ease;}
+.mg-thumb.active{border-color:var(--scarlet); opacity:1;}
+.mg-thumb img, .mg-thumb .pv-svg{width:100%; height:100%; object-fit:cover;}
+.modal-body{padding:40px 38px; overflow-y:auto; max-height:88vh;}
+.modal-title{font-family:var(--font-display); font-size:28px; font-weight:700; line-height:1.15; margin:10px 0 8px; text-transform:uppercase;}
+.modal-rating{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--steel); margin-bottom:14px;}
+.modal-price{font-family:var(--font-mono); font-size:22px; font-weight:700; color:var(--scarlet); margin-bottom:18px;}
+.modal-desc{font-size:14px; color:var(--steel); line-height:1.8; margin-bottom:22px;}
+.specs-box{background:var(--ink); color:#fff; border-radius:3px; padding:18px 20px; margin-bottom:22px;}
+.specs-box .spec-row span:last-child{color:#fff; font-weight:500;}
+.modal-row{display:flex; align-items:center; gap:14px; margin-bottom:20px; flex-wrap:wrap;}
+.modal-actions{display:flex; gap:10px; align-items:center; flex:1;}
+.ledger-meta{font-family:var(--font-mono); font-size:11px; color:var(--steel); border-top:1px dashed var(--line); padding-top:16px; display:flex; justify-content:space-between; text-transform:uppercase; letter-spacing:0.03em; flex-wrap:wrap; gap:8px;}
+
+/* COMPARE MODAL */
+.compare-modal{position:fixed; top:50%; left:50%; transform:translate(-50%,-48%); width:min(920px,94vw); max-height:86vh; overflow-y:auto; background:var(--paper-card); z-index:106; border-radius:4px; opacity:0; pointer-events:none; transition:opacity .4s ease, transform .4s cubic-bezier(.2,.8,.2,1); box-shadow:var(--shadow-lift); padding:36px;}
+.compare-modal.open{opacity:1; pointer-events:auto; transform:translate(-50%,-50%);}
+.compare-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:26px;}
+.compare-table{width:100%; border-collapse:collapse;}
+.compare-table th{text-align:left; padding:12px 14px; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--steel); border-bottom:1px solid var(--line);}
+.compare-table td{padding:12px 14px; font-size:13px; border-bottom:1px solid var(--line-soft); vertical-align:top;}
+.compare-table td:first-child, .compare-table th:first-child{width:130px; color:var(--steel); font-family:var(--font-mono); font-size:11px; text-transform:uppercase;}
+.compare-prod-head{display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
+.compare-prod-head .cph-visual{width:56px; height:56px; background:var(--ink); border-radius:3px; overflow:hidden;}
+.compare-prod-head .cph-visual img, .compare-prod-head .cph-visual .pv-svg{width:100%; height:100%; object-fit:cover;}
+.compare-prod-head b{font-family:var(--font-display); font-size:13.5px;}
+
+/* CHECKOUT MODAL */
+.checkout-modal{position:fixed; top:0; right:0; height:100%; width:min(560px,100vw); background:var(--paper); z-index:103; transform:translateX(100%); transition:transform .45s cubic-bezier(.2,.8,.2,1); overflow-y:auto; box-shadow:-10px 0 40px rgba(0,0,0,0.18);}
+.checkout-modal.open{transform:translateX(0);}
+.checkout-head{padding:26px 34px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--paper); z-index:5;}
+.checkout-steps{display:flex; gap:8px; padding:20px 34px 0;}
+.step-dot{flex:1; height:3px; background:var(--line); border-radius:10px; overflow:hidden; position:relative;}
+.step-dot .fill{position:absolute; inset:0; background:var(--scarlet); transform:scaleX(0); transform-origin:left; transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.step-dot.done .fill, .step-dot.active .fill{transform:scaleX(1);}
+.checkout-body{padding:30px 34px 60px;}
+.co-step{display:none;}
+.co-step.active{display:block; animation:fadeSlide .45s cubic-bezier(.2,.8,.2,1);}
+@keyframes fadeSlide{from{opacity:0; transform:translateX(14px);} to{opacity:1; transform:translateX(0);}}
+.co-title{font-family:var(--font-display); font-size:24px; font-weight:700; margin-bottom:6px; text-transform:uppercase;}
+.co-sub{font-size:13px; color:var(--steel); margin-bottom:28px;}
+.field{margin-bottom:18px;}
+.field label{display:block; font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--steel); margin-bottom:7px;}
+.field input{width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper-card); font-size:14px; transition:border-color .25s ease;}
+.field input:focus{border-color:var(--ink);}
+.field input.err{border-color:var(--scarlet);}
+.field .err-msg{font-size:11px; color:var(--scarlet); margin-top:6px; display:none; font-family:var(--font-mono);}
+.field.has-err .err-msg{display:block;}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+.card-visual-row{position:relative;}
+.card-brand-icon{position:absolute; right:14px; top:38px; font-family:var(--font-mono); font-size:10px; text-transform:uppercase; color:var(--steel); letter-spacing:0.04em;}
+.co-summary{background:var(--paper-dim); border-radius:var(--radius); padding:20px; margin-bottom:26px;}
+.co-summary-row{display:flex; justify-content:space-between; font-size:13px; margin-bottom:9px; color:var(--steel);}
+.co-summary-row.total{color:var(--ink); font-weight:700; font-family:var(--font-mono); font-size:15px; border-top:1px dashed var(--line); padding-top:12px; margin-top:4px;}
+.co-mini-item{display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:8px;}
+.co-mini-item span:first-child{color:var(--steel);}
+.co-nav{display:flex; gap:12px; margin-top:8px;}
+.co-nav .btn{flex:1;}
+.secure-note{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--steel); margin-top:18px; font-family:var(--font-mono);}
+.secure-note svg{width:13px; height:13px;}
+.confirm-wrap{text-align:center; padding:30px 0;}
+.confirm-check{width:76px; height:76px; border-radius:50%; background:var(--ink); color:var(--scarlet); display:flex; align-items:center; justify-content:center; margin:0 auto 26px; animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+.confirm-check svg{width:34px; height:34px;}
+@keyframes popIn{0%{transform:scale(0);} 100%{transform:scale(1);}}
+.confirm-wrap h2{font-family:var(--font-display); font-size:26px; font-weight:700; margin-bottom:10px; text-transform:uppercase;}
+.confirm-wrap p{color:var(--steel); font-size:13.5px; margin-bottom:6px;}
+.order-id{font-family:var(--font-mono); font-size:13px; background:var(--paper-dim); display:inline-block; padding:8px 16px; border-radius:100px; margin:16px 0 30px; letter-spacing:0.05em;}
+
+/* PAYMENT PROCESSING + OTP OVERLAYS */
+.payment-overlay{position:fixed; inset:0; background:rgba(18,20,26,0.88); backdrop-filter:blur(6px); z-index:150; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .35s ease;}
+.payment-overlay.show{opacity:1; pointer-events:auto;}
+.po-card{background:var(--paper-card); padding:44px 38px; border-radius:8px; max-width:380px; width:90%; text-align:center; box-shadow:var(--shadow-lift);}
+.po-brand{display:flex; align-items:center; justify-content:center; gap:8px; font-family:var(--font-display); font-weight:700; letter-spacing:0.02em; font-size:14px; margin-bottom:26px; color:var(--steel); text-transform:uppercase;}
+.po-brand svg{width:16px; height:16px; color:var(--scarlet);}
+.po-spinner{width:54px; height:54px; border:4px solid var(--line); border-top-color:var(--scarlet); border-radius:50%; margin:0 auto 22px; animation:spinFast .8s linear infinite;}
+@keyframes spinFast{to{transform:rotate(360deg);}}
+.po-card h3{font-family:var(--font-display); font-size:19px; text-transform:uppercase; font-weight:700; margin-bottom:8px;}
+.po-card p{font-size:13px; color:var(--steel); line-height:1.6;}
+.po-lockrow{display:flex; align-items:center; justify-content:center; gap:7px; font-family:var(--font-mono); font-size:10.5px; color:var(--steel); margin-top:22px; text-transform:uppercase; letter-spacing:0.03em;}
+.po-lockrow svg{width:12px; height:12px;}
+.otp-row{display:flex; gap:9px; justify-content:center; margin:22px 0 14px;}
+.otp-box{width:42px; height:52px; text-align:center; font-size:20px; font-family:var(--font-mono); font-weight:700; border:1.5px solid var(--line); border-radius:5px; background:var(--paper);}
+.otp-box:focus{border-color:var(--scarlet);}
+.otp-timer{font-family:var(--font-mono); font-size:11.5px; color:var(--steel); margin-bottom:20px;}
+.otp-timer button{color:var(--scarlet); text-decoration:underline; text-underline-offset:2px; font-family:var(--font-mono);}
+.otp-timer button:disabled{color:var(--steel); text-decoration:none; cursor:default;}
+
+/* BOTTOM SHEET (mobile filters) */
+.bottom-sheet-overlay{position:fixed; inset:0; background:rgba(18,20,26,0.5); z-index:119; opacity:0; pointer-events:none; transition:opacity .3s ease;}
+.bottom-sheet-overlay.open{opacity:1; pointer-events:auto;}
+.bottom-sheet{position:fixed; left:0; right:0; bottom:0; background:var(--paper); z-index:120; border-radius:16px 16px 0 0; max-height:80vh; overflow-y:auto; transform:translateY(100%); transition:transform .4s cubic-bezier(.2,.8,.2,1); padding:8px 22px 26px;}
+.bottom-sheet.open{transform:translateY(0);}
+.sheet-handle{width:40px; height:4px; background:var(--line); border-radius:10px; margin:10px auto 14px;}
+.sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+.sheet-head h3{font-family:var(--font-display); font-size:19px; font-weight:700; text-transform:uppercase;}
+.sheet-foot{margin-top:18px;}
+
+/* MOBILE MENU */
+.mobile-menu{position:fixed; inset:0; background:var(--ink); z-index:99; display:flex; flex-direction:column; justify-content:center; padding:40px; transform:translateY(-100%); transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.mobile-menu.open{transform:translateY(0);}
+.mobile-menu a{font-family:var(--font-display); font-size:32px; color:#fff; margin-bottom:20px; font-weight:700; text-transform:uppercase;}
+.mobile-menu .close-btn{position:absolute; top:22px; right:24px; background:rgba(255,255,255,0.1); color:#fff;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .feat-grid{grid-template-columns:repeat(2,1fr);}
+  .story-grid{grid-template-columns:1fr;}
+}
+@media (max-width:900px){
+  .shop-layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .mobile-filter-btn{display:inline-flex;}
+}
+@media (max-width:860px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .search-wrap.open .search-input{width:150px;}
+  .hero .wrap{grid-template-columns:1fr; text-align:center; min-height:auto; padding-top:50px;}
+  .hero-title{margin-left:auto; margin-right:auto;}
+  .hero-ctas{justify-content:center;}
+  .hero-meta{justify-content:center;}
+  .hero-art{position:relative; right:auto; top:auto; transform:none; width:100%; height:220px; margin-bottom:20px; order:-1;}
+  .split{grid-template-columns:1fr;}
+  .grid{grid-template-columns:repeat(2,1fr); gap:16px;}
+  .modal{grid-template-columns:1fr; width:94vw; max-height:92vh;}
+  .modal-gallery{padding:18px;}
+  .foot-grid{grid-template-columns:1fr 1fr; gap:30px;}
+  .section{padding:70px 0;}
+  .compare-table{font-size:11px;}
+  .compare-table td, .compare-table th{padding:8px 8px;}
+}
+@media (max-width:540px){
+  .wrap{padding:0 18px;}
+  .grid{grid-template-columns:repeat(2,1fr); gap:10px;}
+  .card-name{font-size:13.5px;}
+  .card-body{padding:12px;}
+  .section-head{flex-direction:column; align-items:flex-start;}
+  .foot-grid{grid-template-columns:1fr; gap:26px;}
+  .drawer{width:100vw;}
+  .checkout-modal{width:100vw;}
+  .field-row{grid-template-columns:1fr 1fr;}
+  .news-form{flex-direction:column; border-radius:14px; overflow:hidden;}
+  .foot-bottom{flex-direction:column;}
+  .feat-grid{grid-template-columns:1fr;}
+  .compare-table{display:block; overflow-x:auto; white-space:nowrap;}
+  .otp-box{width:36px; height:46px; font-size:17px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ICON DEFS -->
+<svg style="display:none">
+  <symbol id="ic-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="ic-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M7 10V7a5 5 0 0110 0v3"/></symbol>
+  <symbol id="ic-empty" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></symbol>
+  <symbol id="ic-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4h13v11H1zM14 9h4l4 4v2h-8z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="ic-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13a9 9 0 0118 0v5a2 2 0 01-2 2h-2v-7h4M3 18v-5h4v7H5a2 2 0 01-2-2z"/></symbol>
+  <symbol id="ic-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="6"/><path d="M9 13.5L7 22l5-3 5 3-2-8.5"/></symbol>
+  <symbol id="ic-controller" viewBox="0 0 100 100"><rect x="8" y="34" width="84" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 46v12M22 52h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="46" r="4" fill="currentColor"/><circle cx="78" cy="56" r="4" fill="currentColor"/><circle cx="58" cy="56" r="4" fill="currentColor"/><circle cx="68" cy="66" r="4" fill="currentColor"/></symbol>
+  <symbol id="ic-disc" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 8v20M50 72v20M8 50h20M72 50h20" stroke="currentColor" stroke-width="2" opacity="0.5"/></symbol>
+  <symbol id="ic-keyboard" viewBox="0 0 100 100"><rect x="6" y="30" width="88" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><rect x="14" y="38" width="8" height="8" rx="1"/><rect x="26" y="38" width="8" height="8" rx="1"/><rect x="38" y="38" width="8" height="8" rx="1"/><rect x="50" y="38" width="8" height="8" rx="1"/><rect x="62" y="38" width="8" height="8" rx="1"/><rect x="74" y="38" width="8" height="8" rx="1"/><rect x="14" y="50" width="8" height="8" rx="1"/><rect x="26" y="50" width="8" height="8" rx="1"/><rect x="38" y="50" width="8" height="8" rx="1"/><rect x="50" y="50" width="8" height="8" rx="1"/><rect x="62" y="50" width="8" height="8" rx="1"/><rect x="74" y="50" width="8" height="8" rx="1"/><rect x="20" y="62" width="60" height="6" rx="2"/></g></symbol>
+  <symbol id="ic-mouse" viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="66" rx="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 10v26" stroke="currentColor" stroke-width="2.5"/><circle cx="50" cy="88" r="5" fill="currentColor" opacity="0.6"/></symbol>
+  <symbol id="ic-headset-lg" viewBox="0 0 100 100"><path d="M12 55a38 38 0 0176 0v24a10 10 0 01-10 10h-6V60h16M12 89v-29h16v34h-6a10 10 0 01-10-10z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M60 78c8 0 14-3 16-9" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-monitor" viewBox="0 0 100 100"><rect x="8" y="16" width="84" height="56" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M36 88h28M50 72v16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 30h60M20 42h44" stroke="currentColor" stroke-width="2" opacity="0.4"/></symbol>
+  <symbol id="ic-cam" viewBox="0 0 100 100"><circle cx="46" cy="50" r="32" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="46" cy="50" r="13" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="70" cy="28" r="5" fill="currentColor"/></symbol>
+  <symbol id="ic-pad" viewBox="0 0 100 100"><rect x="8" y="24" width="84" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 60h84" stroke="currentColor" stroke-width="2" opacity="0.4"/></symbol>
+  <symbol id="ic-chair" viewBox="0 0 100 100"><rect x="24" y="8" width="52" height="46" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M28 54v22h44V54M28 76l-9 22M72 76l9 22M50 76v16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-fan" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="3"/><path d="M50 50C50 28 39 17 50 8C61 17 50 28 50 50Z" fill="currentColor" opacity="0.75"/><path d="M50 50C72 50 83 39 92 50C83 61 72 50 50 50Z" fill="currentColor" opacity="0.75"/><path d="M50 50C28 50 17 61 8 50C17 39 28 50 50 50Z" fill="currentColor" opacity="0.75"/><circle cx="50" cy="50" r="8" fill="currentColor"/></symbol>
+  <symbol id="ic-capture" viewBox="0 0 100 100"><rect x="10" y="24" width="80" height="52" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 50l16-11v22z" fill="currentColor"/><path d="M58 40h22v20H58z" fill="currentColor" opacity="0.55"/></symbol>
+  <symbol id="ic-cross" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.35"/>
+    <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.55"/>
+    <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M100 4v34M100 162v34M4 100h34M162 100h34" stroke="currentColor" stroke-width="3"/>
+    <path d="M100 40v24M100 136v24M40 100h24M136 100h24" stroke="currentColor" stroke-width="2"/>
+    <circle cx="100" cy="100" r="4" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="5"/><path d="M50 2v20M50 78v20M2 50h20M78 50h20" stroke="currentColor" stroke-width="6"/></symbol>
+  <symbol id="ic-genre-action" viewBox="0 0 100 100"><path d="M54 4L18 56h24l-6 40 44-58H56z" fill="currentColor"/></symbol>
+  <symbol id="ic-genre-rpg" viewBox="0 0 100 100"><path d="M50 4l36 15v25c0 27-15 44-36 52-21-8-36-25-36-52V19z" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M50 22v46M36 33l28 22M64 33L36 55" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-genre-racing" viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><rect x="14" y="14" width="18" height="18"/><rect x="50" y="14" width="18" height="18"/><rect x="32" y="32" width="18" height="18"/><rect x="68" y="32" width="18" height="18"/><rect x="14" y="50" width="18" height="18"/><rect x="50" y="50" width="18" height="18"/><rect x="32" y="68" width="18" height="18"/><rect x="68" y="68" width="18" height="18"/></g></symbol>
+  <symbol id="ic-genre-strategy" viewBox="0 0 100 100"><path d="M50 4L90 27v46L50 96 10 73V27z" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M50 4v46M10 27l40 23M90 27L50 50" stroke="currentColor" stroke-width="2" opacity="0.5"/><circle cx="50" cy="50" r="9" fill="currentColor"/></symbol>
+  <symbol id="ic-genre-horror" viewBox="0 0 100 100"><path d="M58 8a42 42 0 100 84 34 34 0 010-84z" fill="currentColor" opacity="0.85"/><circle cx="66" cy="14" r="4" fill="currentColor"/></symbol>
+  <symbol id="ic-genre-multiplayer" viewBox="0 0 100 100"><circle cx="50" cy="18" r="11" fill="currentColor"/><circle cx="16" cy="78" r="11" fill="currentColor"/><circle cx="84" cy="78" r="11" fill="currentColor"/><path d="M50 29L20 70M50 29l30 41M24 78h52" stroke="currentColor" stroke-width="3"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand"><svg class="mark" viewBox="0 0 100 100"><use href="#ic-logo"/></svg>ATTACK</a>
+    <nav class="nav-links">
+      <a href="#" onclick="setType('game'); return false;">Games</a>
+      <a href="#" onclick="setType('component'); return false;">Components</a>
+      <a href="#" onclick="setDeals(); return false;">Deals</a>
+      <a href="#" onclick="scrollToSection('story'); return false;">Specs Lab</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-btn" aria-label="Search" onclick="toggleSearch()"><svg><use href="#ic-search"/></svg></button>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search games, gear…" oninput="onSearch(this.value)">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <button class="icon-btn" aria-label="Open wishlist" onclick="openWishlist()"><svg><use href="#ic-heart"/></svg><span class="badge-count" id="wishCount">0</span></button>
+      <button class="icon-btn" aria-label="Open cart" onclick="openCart()"><svg><use href="#ic-cart"/></svg><span class="badge-count" id="cartCount">0</span></button>
+      <button class="hamburger" aria-label="Open menu" onclick="toggleMobileMenu(true)"><svg><use href="#ic-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" onclick="toggleMobileMenu(false)"><svg><use href="#ic-close"/></svg></button>
+  <a href="#" onclick="toggleMobileMenu(false); setType('game');">Games</a>
+  <a href="#" onclick="toggleMobileMenu(false); setType('component');">Components</a>
+  <a href="#" onclick="toggleMobileMenu(false); setDeals();">Deals</a>
+  <a href="#" onclick="toggleMobileMenu(false); scrollToSection('story');">Specs Lab</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow on-dark">Squad HQ · Est. 2019</div>
+      <h1 class="hero-title disp"><span class="out">Gear Up.</span><br><span class="fill">Attack.</span></h1>
+      <p class="hero-sub">Curated games and precision-tested components — benchmarked specs, honest ratings, and checkout in under a minute. No clutter, no fake hype.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary magnetic"><span>Shop the Armory <svg width="14" height="14"><use href="#ic-arrow"/></svg></span></a>
+        <a href="#" class="btn btn-ghost magnetic" onclick="setType('component'); return false;"><span>Browse Components</span></a>
+      </div>
+      <div class="hero-meta">
+        <div><b>18</b>Items In Rotation</div>
+        <div><b>4.8</b>Avg. Rating</div>
+        <div><b>24H</b>Dispatch Window</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-spin"></div>
+    <div class="reticle reticle-big"><svg viewBox="0 0 200 200" style="color:var(--scarlet)"><use href="#ic-cross"/></svg></div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<div class="ticker"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<!-- CATEGORY SPLIT -->
+<section class="split">
+  <a href="#" class="split-panel games" onclick="setType('game'); return false;">
+    <svg class="sp-icon" viewBox="0 0 100 100" style="color:#fff"><use href="#ic-disc"/></svg>
+    <div class="sp-eyebrow">01 · Digital &amp; Boxed</div>
+    <h3 class="disp">Games</h3>
+    <p>Action, strategy, RPG and multiplayer titles — PC and console, hand-picked each season.</p>
+    <span class="sp-link">Shop Games <svg><use href="#ic-arrow"/></svg></span>
+  </a>
+  <a href="#" class="split-panel components" onclick="setType('component'); return false;">
+    <svg class="sp-icon" viewBox="0 0 100 100" style="color:#fff"><use href="#ic-controller"/></svg>
+    <div class="sp-eyebrow">02 · Peripherals &amp; Gear</div>
+    <h3 class="disp">Components</h3>
+    <p>Keyboards, mice, headsets, monitors and more — spec-sheeted and comparison-ready.</p>
+    <span class="sp-link">Shop Components <svg><use href="#ic-arrow"/></svg></span>
+  </a>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="section" id="shop">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">The Armory</div>
+        <h2 class="section-title disp">Browse Everything</h2>
+      </div>
+      <p class="section-note">Use the filters to narrow by type, category, price or rating — or stack up to three components in Compare to line up the specs side by side.</p>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="sidebar reveal" id="sidebarDesktop"></aside>
+      <div class="shop-main">
+        <div class="filter-bar reveal">
+          <button class="btn btn-sm mobile-filter-btn" onclick="openBottomSheet()"><span>Filters</span></button>
+          <span class="result-count" id="resultCount">18 items</span>
+          <div class="select-wrap">
+            <select id="sortSelect" onchange="setSort(this.value)">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name: A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE BAND -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-head reveal" style="margin-bottom:40px;">
+      <div><div class="eyebrow on-dark">Why Attack</div><h2 class="section-title disp" style="color:#fff;">Built For Players</h2></div>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat"><svg><use href="#ic-shield"/></svg><h4>Secure Checkout</h4><p>Encrypted payment simulation with OTP verification, just like your bank app.</p></div>
+      <div class="feat"><svg><use href="#ic-truck"/></svg><h4>Fast Dispatch</h4><p>Most orders leave the warehouse within 24 hours, pan-India.</p></div>
+      <div class="feat"><svg><use href="#ic-headset"/></svg><h4>24/7 Support</h4><p>Real humans, average first response under 10 minutes.</p></div>
+      <div class="feat"><svg><use href="#ic-badge"/></svg><h4>2-Year Warranty</h4><p>Every component ships with extended coverage, no fine print.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY / SPECS -->
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="reveal">
+      <div class="eyebrow">Specs Lab</div>
+      <h2 class="disp">We test everything before it earns a listing.</h2>
+      <p>Every component that reaches the Armory runs through a 40-hour bench test — latency, polling rate, thermals, and real-world wear. If it doesn't hold up, it doesn't ship.</p>
+      <p>Games are reviewed by our squad for performance on min-spec hardware before we list a platform as supported.</p>
+      <div class="story-stats">
+        <div class="story-stat"><b>40hr</b><span>Bench Test / Unit</span></div>
+        <div class="story-stat"><b>1,900+</b><span>Orders Shipped</span></div>
+        <div class="story-stat"><b>0.2%</b><span>Return Rate</span></div>
+        <div class="story-stat"><b>4.8★</b><span>Avg. Rating</span></div>
+      </div>
+    </div>
+    <div class="story-visual reveal">
+      <div class="eyebrow on-dark" style="margin-bottom:16px;">Sample Bench Report</div>
+      <div class="spec-row"><span>Unit</span><span>Striker Mechanical KB</span></div>
+      <div class="spec-row"><span>Switch Type</span><span>Tactile · 45g actuation</span></div>
+      <div class="spec-row"><span>Polling Rate</span><span>1000Hz</span></div>
+      <div class="spec-row"><span>Latency (avg)</span><span>1.1ms</span></div>
+      <div class="spec-row"><span>Build</span><span>Aluminum top plate</span></div>
+      <div class="spec-row"><span>Result</span><span style="color:var(--scarlet)">PASS — Listed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="news" id="journal-anchor">
+  <div class="wrap" style="max-width:600px">
+    <div class="eyebrow" style="justify-content:center">Join The Squad</div>
+    <h2 class="disp">Drops before anyone else.</h2>
+    <p>Get early access to restocks, price drops and new listings. No spam — just what's dropping next.</p>
+    <form class="news-form" onsubmit="subscribeNews(event)">
+      <input type="email" placeholder="you@email.com" required id="newsEmail">
+      <button type="submit" class="magnetic">Join</button>
+    </form>
+    <div class="news-note" id="newsNote">✓ You're in — welcome to the squad.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand"><svg class="mark" viewBox="0 0 100 100"><use href="#ic-logo"/></svg>ATTACK</a>
+        <p>Games and gaming components, bench-tested and shipped fast. Built for players, run by players.</p>
+        <div class="foot-social"><a href="#" aria-label="Discord">DC</a><a href="#" aria-label="X">X</a><a href="#" aria-label="Twitch">TW</a></div>
+      </div>
+      <div class="foot-col"><h4>Shop</h4><a href="#" onclick="setType('game'); return false;">Games</a><a href="#" onclick="setType('component'); return false;">Components</a><a href="#" onclick="setDeals(); return false;">Deals</a><a href="#shop">All Products</a></div>
+      <div class="foot-col"><h4>Help</h4><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Warranty</a><a href="#">Contact</a></div>
+      <div class="foot-col"><h4>Company</h4><a href="#story">Specs Lab</a><a href="#">Careers</a><a href="#">Press</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Attack Gaming Co. All rights reserved.</span><span>Demo storefront — payments simulated, no real charges are made. Prices in INR for illustration only.</span></div>
+  </div>
+</footer>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="overlay" onclick="closeAllOverlays()"></div>
+
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="close-btn" onclick="closeCart()"><svg><use href="#ic-close"/></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<aside class="drawer" id="wishDrawer" aria-label="Wishlist">
+  <div class="drawer-head"><h3>Wishlist</h3><button class="close-btn" onclick="closeWishlist()"><svg><use href="#ic-close"/></svg></button></div>
+  <div class="drawer-body" id="wishBody"></div>
+  <div class="drawer-foot" id="wishFoot"></div>
+</aside>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true"></div>
+<div class="compare-modal" id="compareModal" role="dialog" aria-modal="true"></div>
+
+<aside class="checkout-modal" id="checkoutModal" aria-label="Checkout">
+  <div class="checkout-head">
+    <h3 class="disp" style="font-size:19px; font-weight:700; text-transform:uppercase;">Checkout</h3>
+    <button class="close-btn" onclick="closeCheckout()"><svg><use href="#ic-close"/></svg></button>
+  </div>
+  <div class="checkout-steps">
+    <div class="step-dot active" id="dot1"><div class="fill"></div></div>
+    <div class="step-dot" id="dot2"><div class="fill"></div></div>
+    <div class="step-dot" id="dot3"><div class="fill"></div></div>
+  </div>
+  <div class="checkout-body">
+    <div class="co-step active" id="step1">
+      <div class="co-title">Shipping Details</div>
+      <div class="co-sub">Where should we send your gear?</div>
+      <div class="field-row">
+        <div class="field" id="f-first"><label>First name</label><input type="text" id="firstName" placeholder="Jordan"><div class="err-msg">Please enter your first name</div></div>
+        <div class="field" id="f-last"><label>Last name</label><input type="text" id="lastName" placeholder="Reyes"><div class="err-msg">Please enter your last name</div></div>
+      </div>
+      <div class="field" id="f-email"><label>Email</label><input type="email" id="shipEmail" placeholder="you@email.com"><div class="err-msg">Enter a valid email address</div></div>
+      <div class="field" id="f-address"><label>Address</label><input type="text" id="address" placeholder="14 Respawn Ave"><div class="err-msg">Please enter your address</div></div>
+      <div class="field-row">
+        <div class="field" id="f-city"><label>City</label><input type="text" id="city" placeholder="Mumbai"><div class="err-msg">Required</div></div>
+        <div class="field" id="f-zip"><label>PIN code</label><input type="text" id="zip" placeholder="400001"><div class="err-msg">Required</div></div>
+      </div>
+      <div class="field" id="f-phone"><label>Mobile number</label><input type="tel" id="phone" placeholder="98765 43210"><div class="err-msg">Enter a valid 10-digit mobile number</div></div>
+      <div class="co-nav"><button class="btn btn-primary magnetic" style="width:100%" onclick="goStep(2)"><span>Continue to Payment</span></button></div>
+    </div>
+
+    <div class="co-step" id="step2">
+      <div class="co-title">Payment</div>
+      <div class="co-sub">Simulated gateway — no real card is charged.</div>
+      <div class="field card-visual-row" id="f-card">
+        <label>Card number</label>
+        <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" maxlength="19" oninput="formatCard(this)">
+        <span class="card-brand-icon" id="cardBrand"></span>
+        <div class="err-msg">Enter a valid 16-digit card number</div>
+      </div>
+      <div class="field" id="f-cardname"><label>Name on card</label><input type="text" id="cardName" placeholder="Jordan Reyes"><div class="err-msg">Required</div></div>
+      <div class="field-row">
+        <div class="field" id="f-exp"><label>Expiry (MM/YY)</label><input type="text" id="expiry" placeholder="09/28" maxlength="5" oninput="formatExpiry(this)"><div class="err-msg">Enter a valid future date</div></div>
+        <div class="field" id="f-cvc"><label>CVC</label><input type="text" id="cvc" placeholder="123" maxlength="4" oninput="this.value=this.value.replace(/\D/g,'')"><div class="err-msg">3–4 digits</div></div>
+      </div>
+      <div class="co-summary">
+        <div class="co-summary-row"><span>Subtotal</span><span id="co2Sub">₹0</span></div>
+        <div class="co-summary-row"><span>Shipping</span><span id="co2Ship">₹0</span></div>
+        <div class="co-summary-row total"><span>Total due</span><span id="co2Total">₹0</span></div>
+      </div>
+      <div class="co-nav">
+        <button class="btn" style="flex:0 0 auto; padding-left:20px; padding-right:20px;" onclick="goStep(1)"><span>Back</span></button>
+        <button class="btn btn-primary magnetic" id="payBtn" onclick="placeOrder()"><span>Pay &amp; Place Order</span></button>
+      </div>
+      <div class="secure-note"><svg><use href="#ic-lock"/></svg> AttackPay Secure — encrypted mock transaction, for demonstration only</div>
+    </div>
+
+    <div class="co-step" id="step3">
+      <div class="confirm-wrap">
+        <div class="confirm-check"><svg><use href="#ic-check"/></svg></div>
+        <h2>Order Confirmed</h2>
+        <p>Thanks<span id="confirmName"></span> — your loadout is being packed.</p>
+        <p>A confirmation was sent to <b id="confirmEmail"></b></p>
+        <div class="order-id" id="orderId"></div>
+        <div class="co-summary" style="text-align:left" id="confirmSummary"></div>
+        <button class="btn btn-primary magnetic" style="width:100%" onclick="closeCheckout(); resetCheckoutForm();"><span>Keep Shopping</span></button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- PAYMENT PROCESSING OVERLAY -->
+<div class="payment-overlay" id="paymentProcessing">
+  <div class="po-card">
+    <div class="po-brand"><svg><use href="#ic-lock"/></svg>AttackPay Secure</div>
+    <div class="po-spinner"></div>
+    <h3>Processing Payment</h3>
+    <p>Contacting your bank for verification — please don't close this window.</p>
+    <div class="po-lockrow"><svg><use href="#ic-shield"/></svg>256-bit encrypted · PCI-DSS compliant</div>
+  </div>
+</div>
+
+<!-- OTP OVERLAY -->
+<div class="payment-overlay" id="otpOverlay">
+  <div class="po-card">
+    <div class="po-brand"><svg><use href="#ic-lock"/></svg>AttackPay Secure</div>
+    <h3>Verify Payment</h3>
+    <p>Enter the 6-digit OTP sent to your mobile number ending in <span id="otpPhoneMask">••••10</span></p>
+    <div class="otp-row" id="otpRow">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="0">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="1">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="2">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="3">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="4">
+      <input maxlength="1" class="otp-box" inputmode="numeric" data-i="5">
+    </div>
+    <div class="otp-timer" id="otpTimerWrap">Resend OTP in <span id="otpTimer">00:30</span></div>
+    <button class="btn btn-primary magnetic" style="width:100%" onclick="verifyOtp()"><span>Verify &amp; Pay</span></button>
+    <div class="po-lockrow" style="margin-top:16px;"><svg><use href="#ic-shield"/></svg>Any 6 digits work — this is a demo gateway</div>
+  </div>
+</div>
+
+<!-- COMPARE BAR -->
+<div class="compare-bar" id="compareBar">
+  <div class="wrap">
+    <div class="compare-slots" id="compareSlots"><span class="compare-label">Compare</span></div>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <button class="btn btn-sm" style="border-color:rgba(255,255,255,0.3); color:#fff;" onclick="clearCompare()"><span>Clear</span></button>
+      <button class="btn btn-primary btn-sm magnetic" id="compareGoBtn" onclick="openCompare()"><span>Compare Now</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM SHEET -->
+<div class="bottom-sheet-overlay" id="sheetOverlay" onclick="closeBottomSheet()"></div>
+<div class="bottom-sheet" id="bottomSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-head"><h3>Filters</h3><button class="close-btn" onclick="closeBottomSheet()"><svg><use href="#ic-close"/></svg></button></div>
+  <div id="sidebarMobile"></div>
+  <div class="sheet-foot"><button class="btn btn-primary magnetic" style="width:100%" onclick="closeBottomSheet()"><span>Show Results</span></button></div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+/* =========================================================
+   ATTACK — DATA
+========================================================= */
+const PRODUCTS = [
+  {id:1, type:'game', cat:'Action', platform:'PC · PS5', name:'Nova Front: Siege', price:1999, rating:4.8, reviews:1240, stock:'in', badge:'best', desc:"A tactical squad shooter set across shattered orbital stations. Cross-play, seasonal maps, and a ranked ladder that actually resets fairly.", tags:['Multiplayer','Shooter','Ranked']},
+  {id:2, type:'game', cat:'RPG', platform:'PC · Xbox', name:'Emberfall Chronicles', price:2999, rating:4.9, reviews:2110, stock:'in', badge:'new', desc:"An 80-hour open-world RPG with a branching reputation system — every faction remembers what you did.", tags:['Open World','Story-Rich']},
+  {id:3, type:'game', cat:'Racing', platform:'PC · PS5 · Xbox', name:'Driftbound GT', price:1499, rating:4.6, reviews:860, stock:'in', badge:null, desc:"Arcade-precision drift racing with a full livery editor and weekly community circuits.", tags:['Racing','Local Co-op']},
+  {id:4, type:'game', cat:'Strategy', platform:'PC', name:'Quarry of Kings', price:1299, rating:4.7, reviews:640, stock:'in', badge:null, desc:"A slow-burn 4X strategy title about mining a dying planet before rival colonies get there first.", tags:['4X','Turn-Based']},
+  {id:5, type:'game', cat:'Horror', platform:'PC · PS5', name:'Nightshade Protocol', price:999, rating:4.5, reviews:410, stock:'low', badge:'limited', desc:"A co-op survival horror built for exactly three players — no more, no less. Trust is a resource.", tags:['Co-op','Survival']},
+  {id:6, type:'game', cat:'Action', platform:'PC · Switch', name:'Skyward Legion', price:799, rating:4.4, reviews:520, stock:'in', badge:null, desc:"A fast, stylish 2.5D platformer-brawler with a rewind mechanic baked into every boss fight.", tags:['Platformer','Singleplayer']},
+  {id:7, type:'game', cat:'Multiplayer', platform:'PC · Xbox', name:'Wraith Circuit', price:699, rating:4.3, reviews:390, stock:'in', badge:null, desc:"A 6v6 hero shooter with map rotation built around a live in-game season calendar.", tags:['Hero Shooter','PvP']},
+  {id:8, type:'game', cat:'RPG', platform:'PC · PS5', name:'Ashen Realms II', price:2499, rating:4.9, reviews:1780, stock:'in', badge:'best', desc:"The sequel to the cult-favorite tactics RPG — deeper crafting, a new continent, full voice cast.", tags:['Tactics','Sequel']},
+
+  {id:9, type:'component', cat:'Keyboards', name:'Striker Mechanical Keyboard', price:6499, rating:4.8, reviews:940, stock:'in', badge:'best',
+   specs:{'Switch Type':'Tactile · 45g','Polling Rate':'1000Hz','Latency':'1.1ms avg','Build':'Aluminum top plate','Backlight':'Per-key RGB','Connectivity':'USB-C wired'},
+   desc:"A tournament-grade tactile board with an aluminum top plate and hot-swappable switches. Bench-tested for 40 hours before it earned a listing."},
+  {id:10, type:'component', cat:'Mice', name:'Phantom Wireless Mouse', price:4299, rating:4.7, reviews:1120, stock:'in', badge:null,
+   specs:{'Sensor':'26,000 DPI optical','Polling Rate':'2000Hz wireless','Weight':'58g','Battery':'70hr typical use','Switches':'Optical, 80M click rating','Connectivity':'2.4GHz + Bluetooth'},
+   desc:"Sub-60g wireless mouse with an optical switch stack rated for 80 million clicks and 2000Hz wireless polling."},
+  {id:11, type:'component', cat:'Headsets', name:'Aegis Pro Headset', price:7999, rating:4.6, reviews:610, stock:'low', badge:'limited',
+   specs:{'Drivers':'50mm neodymium','Frequency':'20Hz–40kHz','Mic':'Detachable cardioid','Connectivity':'2.4GHz wireless','Battery':'30hr','Weight':'312g'},
+   desc:"Studio-tuned 50mm drivers in a low-clamp wireless shell, with a detachable cardioid mic that actually sounds broadcast-clean."},
+  {id:12, type:'component', cat:'Monitors', name:'Vortex 27" 240Hz Monitor', price:34999, rating:4.9, reviews:780, stock:'in', badge:'best',
+   specs:{'Panel':'27" Fast IPS','Refresh Rate':'240Hz','Response Time':'1ms GtG','Resolution':'2560×1440','Sync':'Adaptive-Sync','Ports':'DP 1.4, HDMI 2.1×2'},
+   desc:"A 1440p fast-IPS panel at 240Hz with 1ms response — the resolution/refresh balance our bench team keeps coming back to."},
+  {id:13, type:'component', cat:'Controllers', name:'Pulse Pro Controller', price:3999, rating:4.5, reviews:530, stock:'in', badge:null,
+   specs:{'Sticks':'Hall-effect, drift-proof','Triggers':'Adjustable-travel','Connectivity':'Wireless + USB-C wired','Battery':'20hr','Vibration':'Dual rumble motors','Weight':'218g'},
+   desc:"Hall-effect sticks mean this one is drift-proof by design — adjustable trigger travel for shooters or racers."},
+  {id:14, type:'component', cat:'Webcams', name:'Recon Webcam 4K', price:5499, rating:4.4, reviews:340, stock:'in', badge:'new',
+   specs:{'Resolution':'4K @ 30fps / 1080p @ 60fps','Field of View':'82°','Autofocus':'Yes, continuous','Low-Light':'HDR sensor','Mount':'Clip or tripod','Connectivity':'USB-C'},
+   desc:"4K30 or 1080p60 with a genuinely good low-light sensor — built for streamers who don't want a ring light."},
+  {id:15, type:'component', cat:'Mousepads', name:'Glide XL Mousepad', price:1299, rating:4.6, reviews:410, stock:'in', badge:null,
+   specs:{'Size':'900×400mm','Surface':'Micro-textured cloth','Base':'Natural rubber, non-slip','Edge':'Stitched anti-fray','Thickness':'4mm'},
+   desc:"A full-desk cloth surface tuned for consistent glide at any sensitivity, with a stitched edge that won't fray."},
+  {id:16, type:'component', cat:'Chairs', name:'Apex Gaming Chair', price:18999, rating:4.5, reviews:290, stock:'low', badge:null,
+   specs:{'Recline':'90°–165°','Armrests':'4D adjustable','Material':'Breathable weave fabric','Weight Capacity':'150kg','Lumbar':'Adjustable built-in support'},
+   desc:"A breathable-weave chair built for long sessions, with 4D armrests and adjustable lumbar support built in — not bolted on."},
+  {id:17, type:'component', cat:'Capture Cards', name:'Surge Capture Card', price:10999, rating:4.7, reviews:220, stock:'in', badge:null,
+   specs:{'Input':'4K60 HDR passthrough','Capture':'1440p60 / 4K30','Latency':'Near-zero passthrough','Connectivity':'USB-C 3.2','Software':'Cross-platform capture app'},
+   desc:"4K60 HDR passthrough with near-zero latency, so what you see is what your stream sees — no lag on your own screen."},
+  {id:18, type:'component', cat:'Cooling', name:'Titan Cooling Kit', price:5999, rating:4.6, reviews:180, stock:'in', badge:'new',
+   specs:{'Fans':'3× 120mm PWM','Noise':'< 28dB at full load','RGB':'Addressable, per-fan','Bearing':'Fluid dynamic','Airflow':'62 CFM per fan'},
+   desc:"A three-fan PWM kit that stays under 28dB even at full load, with per-fan addressable RGB and fluid-dynamic bearings for a long service life."},
+];
+const CATS_GAME = ['All','Action','RPG','Racing','Strategy','Horror','Multiplayer'];
+const CATS_COMP = ['All','Keyboards','Mice','Headsets','Monitors','Controllers','Webcams','Mousepads','Chairs','Capture Cards','Cooling'];
+const PRICE_RANGES = [
+  {label:'All Prices', min:0, max:Infinity},
+  {label:'Under ₹2,000', min:0, max:2000},
+  {label:'₹2,000 – ₹10,000', min:2000, max:10000},
+  {label:'₹10,000 – ₹25,000', min:10000, max:25000},
+  {label:'Above ₹25,000', min:25000, max:Infinity},
+];
+const RATING_FILTERS = [
+  {label:'All Ratings', min:0},
+  {label:'4★ &amp; Up', min:4},
+  {label:'4.5★ &amp; Up', min:4.5},
+];
+
+let state = { type:'all', subcat:'All', sort:'featured', dealsOnly:false, priceIdx:0, ratingIdx:0, cart:[], wishlist:[], compare:[] };
+
+/* =========================================================
+   CURRENCY
+========================================================= */
+function formatINR(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+/* =========================================================
+   IMAGE HELPER
+========================================================= */
+/* Components are real, physical objects, so they use real photography
+   (sourced from Unsplash, License: free for commercial use, no attribution
+   required — see README). Games are fictional titles with no real box art or
+   screenshots, so a real stock photo would be actively misleading there
+   (implying it's a screenshot of a game that doesn't exist) — those use
+   distinct hand-drawn vector art per genre instead, so browsing still reads
+   as "this card = this genre" rather than one repeated generic icon. */
+const COMPONENT_IMAGE = {
+  'Keyboards':'https://images.unsplash.com/photo-1566748861876-c7e74c17eb5a',
+  'Mice':'https://images.unsplash.com/photo-1613141411244-0e4ac259d217',
+  'Headsets':'https://images.unsplash.com/photo-1659186198156-f0372a4fdc5e',
+  'Monitors':'https://images.unsplash.com/photo-1594636797501-ef436e157819',
+  'Controllers':'https://images.unsplash.com/photo-1664092815283-19c6196f5319',
+  'Webcams':'https://images.unsplash.com/photo-1736836977797-8035ae65c0f8',
+  'Mousepads':'https://images.unsplash.com/photo-1702561667800-2c49b0182229',
+  'Chairs':'https://images.unsplash.com/photo-1636487658609-28282bb5a3a0',
+  'Capture Cards':'https://images.unsplash.com/photo-1594636797501-ef436e157819',
+  'Cooling':'https://images.unsplash.com/photo-1761131745229-763bffe31248'
+};
+function imgUrl(base, w){ return `${base}?auto=format&fit=crop&w=${w||900}&q=75`; }
+const IMG_VARIANTS = [
+  {pos:'50% 42%', filter:'none'},
+  {pos:'20% 65%', filter:'none'},
+  {pos:'80% 30%', filter:'saturate(1.15) contrast(1.05)'},
+  {pos:'50% 82%', filter:'grayscale(0.18) contrast(1.08)'},
+];
+const GAME_GENRE_ICON = {
+  'Action':'ic-genre-action', 'RPG':'ic-genre-rpg', 'Racing':'ic-genre-racing',
+  'Strategy':'ic-genre-strategy', 'Horror':'ic-genre-horror', 'Multiplayer':'ic-genre-multiplayer'
+};
+const GAME_GENRE_COLOR = {
+  'Action':'#e8402c', 'RPG':'#c9a24b', 'Racing':'#3d5a80',
+  'Strategy':'#8a93a3', 'Horror':'#5b3a7d', 'Multiplayer':'#6e87a8'
+};
+const GALLERY_VARIANTS = [0,1,2,3];
+function productArt(p, variant){
+  variant = variant || 0;
+  const color = GAME_GENRE_COLOR[p.cat] || '#3d5a80';
+  const icon = GAME_GENRE_ICON[p.cat] || 'ic-disc';
+  const rot = [0,-7,5,-4][variant%4];
+  const scale = [1,1.12,0.93,1.06][variant%4];
+  const gid = `grad-${p.id}-${variant}`;
+  return `<svg class="pv-svg" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${p.name}">
+    <defs><radialGradient id="${gid}" cx="50%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="${color}" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="${color}" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#12141a" stop-opacity="1"/>
+    </radialGradient></defs>
+    <rect width="400" height="400" fill="#12141a"/>
+    <rect width="400" height="400" fill="url(#${gid})"/>
+    <circle cx="200" cy="205" r="118" fill="none" stroke="${color}" stroke-opacity="0.22" stroke-width="1"/>
+    <circle cx="200" cy="205" r="150" fill="none" stroke="${color}" stroke-opacity="0.1" stroke-width="1"/>
+    <ellipse cx="200" cy="322" rx="104" ry="13" fill="#000" opacity="0.35"/>
+    <g transform="translate(200,190) rotate(${rot}) scale(${scale})">
+      <g transform="translate(-58,-58)"><use href="#${icon}" width="116" height="116" style="color:${color}"/></g>
+    </g>
+  </svg>`;
+}
+function prodVisual(p, variant){
+  variant = variant || 0;
+  const base = COMPONENT_IMAGE[p.cat];
+  if(p.type==='component' && base){
+    const v = IMG_VARIANTS[variant % IMG_VARIANTS.length];
+    return `<img class="pv-img" src="${imgUrl(base)}" alt="${p.name}" loading="lazy" style="object-position:${v.pos}; filter:${v.filter};">`;
+  }
+  return productArt(p, variant);
+}
+function starString(rating){ const full = Math.round(rating); return '★★★★★'.slice(0,full) + '☆☆☆☆☆'.slice(0, 5-full); }
+
+/* =========================================================
+   SIDEBAR / FILTERS
+========================================================= */
+function renderSidebarHTML(){
+  const typeRow = ['all','game','component'].map(t=>{
+    const label = t==='all'?'All Products': t==='game'?'Games':'Components';
+    return `<button class="sb-btn ${state.type===t?'active':''}" onclick="setType('${t}')">${label}</button>`;
+  }).join('');
+
+  let catRow = '';
+  if(state.type!=='all'){
+    const list = state.type==='game' ? CATS_GAME : CATS_COMP;
+    catRow = `<div class="sb-section"><h4>Category</h4><div class="sb-list">${list.map(c=>`<button class="sb-btn ${state.subcat===c?'active':''}" onclick="setSubcat('${c}')">${c}</button>`).join('')}</div></div>`;
+  }
+
+  const priceRow = PRICE_RANGES.map((r,i)=>`<button class="sb-btn ${state.priceIdx===i?'active':''}" onclick="setPriceIdx(${i})">${r.label}</button>`).join('');
+  const ratingRow = RATING_FILTERS.map((r,i)=>`<button class="sb-btn ${state.ratingIdx===i?'active':''}" onclick="setRatingIdx(${i})">${r.label}</button>`).join('');
+
+  return `
+    <div class="sb-section"><h4>Shop</h4><div class="sb-list">${typeRow}</div></div>
+    ${catRow}
+    <div class="sb-section"><h4>Price Range</h4><div class="sb-list">${priceRow}</div></div>
+    <div class="sb-section"><h4>Rating</h4><div class="sb-list">${ratingRow}</div></div>
+    <button class="sb-reset" onclick="resetFilters()">Reset all filters</button>
+  `;
+}
+function renderSidebar(){
+  const html = renderSidebarHTML();
+  document.getElementById('sidebarDesktop').innerHTML = html;
+  document.getElementById('sidebarMobile').innerHTML = html;
+}
+function setType(t){ state.type=t; state.subcat='All'; state.dealsOnly=false; renderSidebar(); renderGridWithSkeleton(350); scrollToSection('shop'); }
+function setSubcat(c){ state.subcat=c; renderSidebar(); renderGridWithSkeleton(300); }
+function setPriceIdx(i){ state.priceIdx=i; renderSidebar(); renderGridWithSkeleton(300); }
+function setRatingIdx(i){ state.ratingIdx=i; renderSidebar(); renderGridWithSkeleton(300); }
+function setSort(v){ state.sort=v; renderGridWithSkeleton(250); }
+function setDeals(){ state.type='all'; state.subcat='All'; state.priceIdx=0; state.ratingIdx=0; state.dealsOnly=true; renderSidebar(); renderGridWithSkeleton(350); scrollToSection('shop'); }
+function resetFilters(){ state.type='all'; state.subcat='All'; state.priceIdx=0; state.ratingIdx=0; state.dealsOnly=false; state.sort='featured'; document.getElementById('sortSelect').value='featured'; renderSidebar(); renderGridWithSkeleton(350); }
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+
+/* bottom sheet */
+function openBottomSheet(){ document.getElementById('bottomSheet').classList.add('open'); document.getElementById('sheetOverlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeBottomSheet(){ document.getElementById('bottomSheet').classList.remove('open'); document.getElementById('sheetOverlay').classList.remove('open'); if(!isAnyOverlayOpen()) document.body.style.overflow=''; }
+
+/* =========================================================
+   GRID (with skeleton loading)
+========================================================= */
+function getFiltered(){
+  const pr = PRICE_RANGES[state.priceIdx];
+  const rf = RATING_FILTERS[state.ratingIdx];
+  let list = PRODUCTS.filter(p=>{
+    if(state.type!=='all' && p.type!==state.type) return false;
+    if(state.subcat!=='All' && p.cat!==state.subcat) return false;
+    if(state.dealsOnly && p.badge!=='limited' && p.badge!=='best') return false;
+    if(p.price < pr.min || p.price > pr.max) return false;
+    if(p.rating < rf.min) return false;
+    return true;
+  });
+  if(state.sort==='price-asc') list = list.slice().sort((a,b)=>a.price-b.price);
+  if(state.sort==='price-desc') list = list.slice().sort((a,b)=>b.price-a.price);
+  if(state.sort==='rating') list = list.slice().sort((a,b)=>b.rating-a.rating);
+  if(state.sort==='name') list = list.slice().sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+function skeletonMarkup(count){
+  let html='';
+  for(let i=0;i<count;i++){
+    html += `<div class="skel-card"><div class="skel-visual shimmer"></div><div class="skel-line shimmer w40"></div><div class="skel-line shimmer w80" style="margin-top:8px;"></div><div class="skel-line shimmer w60" style="margin:8px 17px 16px;"></div></div>`;
+  }
+  return html;
+}
+let __gridToken = 0;
+function renderGridWithSkeleton(delay){
+  const grid = document.getElementById('productGrid');
+  const myToken = ++__gridToken;
+  grid.innerHTML = skeletonMarkup(6);
+  setTimeout(()=>{ if(myToken===__gridToken) renderGrid(); }, delay||1000);
+}
+function renderGrid(){
+  const grid = document.getElementById('productGrid');
+  const list = getFiltered();
+  document.getElementById('resultCount').textContent = list.length + (list.length===1?' item':' items');
+  if(list.length===0){
+    grid.innerHTML = `<div class="empty-state"><svg><use href="#ic-empty"/></svg><h3>Nothing here yet</h3><p>Try a different category or clear your filters.</p></div>`;
+    return;
+  }
+  const badgeMap = {new:'New Drop', best:'Bestseller', limited:'Limited'};
+  grid.innerHTML = list.map((p,i)=>{
+    const isWished = state.wishlist.includes(p.id);
+    const isCompared = state.compare.includes(p.id);
+    return `
+    <div class="card" style="animation-delay:${i*0.035}s" onclick="openProduct(${p.id})">
+      <div class="card-visual">
+        ${p.badge?`<span class="card-badge ${p.badge}">${badgeMap[p.badge]}</span>`:''}
+        <button class="wish-btn ${isWished?'active':''}" aria-label="Toggle wishlist" onclick="event.stopPropagation(); toggleWishlist(${p.id});"><svg><use href="#ic-heart"/></svg></button>
+        <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+        ${prodVisual(p)}
+        <span class="stock-tag ${p.stock==='low'?'low':''}">${p.stock==='low'?'Low Stock':p.stock==='out'?'Sold Out':'In Stock'}</span>
+        <button class="quick-add" aria-label="Add ${p.name} to cart" onclick="event.stopPropagation(); addToCart(${p.id},1); pulseBadge('cartCount');"><svg><use href="#ic-plus"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-cat ${p.type==='component'?'is-comp':''}">${p.type==='game'? (p.cat+' · '+p.platform) : p.cat}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-rating"><span class="stars">${starString(p.rating)}</span>${p.rating.toFixed(1)} (${p.reviews})</div>
+        <div class="card-foot">
+          <span class="card-price">${formatINR(p.price)}</span>
+          ${p.type==='component' ? `<label class="compare-check" onclick="event.stopPropagation();"><input type="checkbox" ${isCompared?'checked':''} onchange="toggleCompare(${p.id}, this.checked)"> Compare</label>` : `<span class="card-size">${p.platform||''}</span>`}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  attachTiltEvents();
+}
+
+/* 3D tilt on cards */
+function attachTiltEvents(){
+  document.querySelectorAll('#productGrid .card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const rx = ((y / r.height) - 0.5) * -9;
+      const ry = ((x / r.width) - 0.5) * 9;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'perspective(900px) rotateX(0) rotateY(0) translateY(0)'; });
+  });
+}
+
+/* magnetic buttons (global) */
+document.addEventListener('mousemove', e=>{
+  document.querySelectorAll('.magnetic').forEach(btn=>{
+    const r = btn.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const dx = e.clientX - cx, dy = e.clientY - cy;
+    const dist = Math.hypot(dx,dy);
+    if(dist < Math.max(r.width,r.height)*0.9){
+      btn.style.transform = `translate(${dx*0.16}px, ${dy*0.22}px)`;
+    } else {
+      btn.style.transform = '';
+    }
+  });
+});
+
+/* =========================================================
+   SEARCH
+========================================================= */
+function toggleSearch(){
+  const wrap = document.getElementById('searchWrap');
+  wrap.classList.toggle('open');
+  if(wrap.classList.contains('open')) document.getElementById('searchInput').focus();
+  else { document.getElementById('searchInput').value=''; document.getElementById('searchResults').classList.remove('show'); }
+}
+function onSearch(q){
+  const box = document.getElementById('searchResults');
+  q = q.trim().toLowerCase();
+  if(q.length===0){ box.classList.remove('show'); return; }
+  const results = PRODUCTS.filter(p=> p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)).slice(0,6);
+  box.classList.add('show');
+  if(results.length===0){ box.innerHTML = `<div class="sr-empty">No matches for "${q}"</div>`; return; }
+  box.innerHTML = results.map(p=>`
+    <div class="sr-item" onclick="toggleSearch(); openProduct(${p.id});">
+      <div class="sr-visual">${prodVisual(p)}</div>
+      <div><div class="sr-name">${p.name}</div><div class="sr-cat">${p.cat}</div></div>
+      <div class="sr-price">${formatINR(p.price)}</div>
+    </div>
+  `).join('');
+}
+document.addEventListener('click', e=>{ if(!e.target.closest('#searchWrap')) document.getElementById('searchResults').classList.remove('show'); });
+
+/* =========================================================
+   TICKER
+========================================================= */
+function renderTicker(){
+  const items = ['New Drop: Ashen Realms II','Free Shipping Over ₹4,999','Striker Keyboard Back In Stock','24H Dispatch','2-Year Warranty On All Gear','Bench-Tested Before Listing'];
+  const html = items.map(t=>`<span>${t}</span>`).join('');
+  document.getElementById('tickerTrack').innerHTML = html + html;
+}
+
+/* =========================================================
+   PRODUCT MODAL + GALLERY
+========================================================= */
+let __gallery = { product:null, index:0 };
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  const modal = document.getElementById('productModal');
+  const isWished = state.wishlist.includes(p.id);
+  __gallery = { product: p, index: 0 };
+  let specsHtml = '';
+  if(p.specs) specsHtml = `<div class="specs-box">${Object.entries(p.specs).map(([k,v])=>`<div class="spec-row"><span>${k}</span><span>${v}</span></div>`).join('')}</div>`;
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeProductModal()"><svg><use href="#ic-close"/></svg></button>
+    <div class="modal-gallery">
+      <div class="mg-main" id="mgMain">
+        <div id="mgMainImg">${prodVisual(p,0)}</div>
+        <button class="mg-arrow left" onclick="galleryNav(-1)" aria-label="Previous image">‹</button>
+        <button class="mg-arrow right" onclick="galleryNav(1)" aria-label="Next image">›</button>
+      </div>
+      <div class="mg-thumbs" id="mgThumbs" style="display:grid; grid-template-columns:repeat(4,1fr);">
+        ${GALLERY_VARIANTS.map(i=>`<div class="mg-thumb ${i===0?'active':''}" onclick="galleryGo(${i})">${prodVisual(p,i)}</div>`).join('')}
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="card-cat ${p.type==='component'?'is-comp':''}">${p.type==='game'? (p.cat+' · '+p.platform) : p.cat}</div>
+      <div class="modal-title disp">${p.name}</div>
+      <div class="modal-rating"><span class="stars">${starString(p.rating)}</span>${p.rating.toFixed(1)} · ${p.reviews} reviews · <span style="color:${p.stock==='low'?'#c9862c':'var(--steel)'}">${p.stock==='low'?'Low Stock':'In Stock'}</span></div>
+      <div class="modal-price">${formatINR(p.price)}</div>
+      <p class="modal-desc">${p.desc}</p>
+      ${specsHtml}
+      ${p.tags?`<div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px;">${p.tags.map(t=>`<span style="font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em; padding:6px 12px; border:1px solid var(--line); border-radius:100px; color:var(--steel);">${t}</span>`).join('')}</div>`:''}
+      <div class="modal-row">
+        <div class="qty-stepper" id="modalQtyStepper">
+          <button onclick="modalQty(-1)"><svg><use href="#ic-minus"/></svg></button>
+          <span id="modalQtyVal">1</span>
+          <button onclick="modalQty(1)"><svg><use href="#ic-plus"/></svg></button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary magnetic" style="flex:1" onclick="addToCart(${p.id}, window.__modalQty||1); pulseBadge('cartCount'); closeProductModal();"><span>Add to Cart</span></button>
+          <button class="btn btn-sm ${isWished?'btn-primary':''}" style="${isWished?'':'border-color:var(--line);'}" onclick="toggleWishlist(${p.id}); openProduct(${p.id});"><span><svg width="14" height="14"><use href="#ic-heart"/></svg></span></button>
+        </div>
+      </div>
+      <div class="ledger-meta"><span>SKU ATK-${String(p.id).padStart(4,'0')}</span><span>Ships in 24–48hr</span></div>
+    </div>
+  `;
+  window.__modalQty = 1;
+  attachSwipe(document.getElementById('mgMain'));
+  modal.classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function galleryNav(dir){
+  const len = GALLERY_VARIANTS.length;
+  __gallery.index = (__gallery.index + dir + len) % len;
+  galleryRender();
+}
+function galleryGo(i){ __gallery.index = i; galleryRender(); }
+function galleryRender(){
+  const frame = document.getElementById('mgMainImg');
+  if(!frame || !__gallery.product) return;
+  frame.style.opacity = 0;
+  setTimeout(()=>{ frame.innerHTML = prodVisual(__gallery.product, __gallery.index); frame.style.opacity = 1; }, 120);
+  document.querySelectorAll('#mgThumbs .mg-thumb').forEach((t,i)=> t.classList.toggle('active', i===__gallery.index));
+}
+function attachSwipe(el){
+  if(!el) return;
+  let startX = 0;
+  el.addEventListener('touchstart', e=>{ startX = e.touches[0].clientX; }, {passive:true});
+  el.addEventListener('touchend', e=>{
+    const endX = e.changedTouches[0].clientX;
+    const dx = endX - startX;
+    if(Math.abs(dx) > 40){ galleryNav(dx > 0 ? -1 : 1); }
+  }, {passive:true});
+}
+function modalQty(d){ window.__modalQty = Math.max(1, (window.__modalQty||1) + d); document.getElementById('modalQtyVal').textContent = window.__modalQty; }
+function closeProductModal(){ document.getElementById('productModal').classList.remove('open'); if(!isAnyOverlayOpen()) closeAllOverlaysBase(); }
+
+/* =========================================================
+   OVERLAY MANAGEMENT
+========================================================= */
+function isAnyOverlayOpen(){
+  return document.getElementById('cartDrawer').classList.contains('open') ||
+         document.getElementById('wishDrawer').classList.contains('open') ||
+         document.getElementById('checkoutModal').classList.contains('open') ||
+         document.getElementById('productModal').classList.contains('open') ||
+         document.getElementById('compareModal').classList.contains('open') ||
+         document.getElementById('bottomSheet').classList.contains('open');
+}
+function closeAllOverlaysBase(){ document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeAllOverlays(){
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('wishDrawer').classList.remove('open');
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.getElementById('productModal').classList.remove('open');
+  document.getElementById('compareModal').classList.remove('open');
+  closeAllOverlaysBase();
+}
+
+/* =========================================================
+   WISHLIST
+========================================================= */
+function toggleWishlist(id){
+  const idx = state.wishlist.indexOf(id);
+  if(idx>-1){ state.wishlist.splice(idx,1); showToast('Removed from wishlist'); }
+  else { state.wishlist.push(id); showToast('Added to wishlist'); }
+  renderWishCount(); renderGrid(); renderWishDrawer();
+}
+function renderWishCount(){ const el = document.getElementById('wishCount'); el.textContent = state.wishlist.length; el.classList.toggle('show', state.wishlist.length>0); }
+function renderWishDrawer(){
+  const body = document.getElementById('wishBody');
+  const foot = document.getElementById('wishFoot');
+  if(state.wishlist.length===0){
+    body.innerHTML = `<div class="cart-empty"><svg><use href="#ic-heart"/></svg><h4>Wishlist is empty</h4><p>Tap the heart on anything you're eyeing.</p></div>`;
+    foot.innerHTML = `<button class="btn" style="width:100%" onclick="closeWishlist()"><span>Continue Browsing</span></button>`;
+    return;
+  }
+  body.innerHTML = state.wishlist.map(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    return `
+    <div class="cart-item">
+      <div class="cart-item-visual">${prodVisual(p)}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-top"><div><div class="cart-item-name">${p.name}</div><div class="cart-item-meta">${p.cat}</div></div><div class="item-price">${formatINR(p.price)}</div></div>
+        <div class="cart-item-bottom">
+          <button class="move-btn" onclick="addToCart(${p.id},1); pulseBadge('cartCount'); showToast('Moved to cart');">Move to cart</button>
+          <button class="remove-btn" onclick="toggleWishlist(${p.id})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  foot.innerHTML = `<button class="btn btn-primary magnetic" style="width:100%" onclick="state.wishlist.forEach(id=>addToCart(id,1)); pulseBadge('cartCount'); showToast('All items moved to cart'); closeWishlist(); openCart();"><span>Add All to Cart</span></button>`;
+}
+function openWishlist(){ renderWishDrawer(); document.getElementById('wishDrawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeWishlist(){ document.getElementById('wishDrawer').classList.remove('open'); if(!isAnyOverlayOpen()) closeAllOverlaysBase(); }
+
+/* =========================================================
+   COMPARE
+========================================================= */
+function toggleCompare(id, checked){
+  if(checked){ if(state.compare.length>=3){ showToast('You can compare up to 3 items'); renderGrid(); return; } state.compare.push(id); }
+  else { state.compare = state.compare.filter(x=>x!==id); }
+  renderCompareBar(); renderGrid();
+}
+function removeCompare(id){ state.compare = state.compare.filter(x=>x!==id); renderCompareBar(); renderGrid(); }
+function clearCompare(){ state.compare = []; renderCompareBar(); renderGrid(); }
+function renderCompareBar(){
+  const bar = document.getElementById('compareBar');
+  const slots = document.getElementById('compareSlots');
+  bar.classList.toggle('show', state.compare.length>0);
+  let html = '<span class="compare-label">Compare</span>';
+  state.compare.forEach(id=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    html += `<div class="compare-slot filled">${prodVisual(p)}<button class="x" onclick="removeCompare(${id})"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>`;
+  });
+  for(let i=state.compare.length; i<3; i++){ html += `<div class="compare-slot"></div>`; }
+  slots.innerHTML = html;
+  document.getElementById('compareGoBtn').disabled = state.compare.length<2;
+}
+function openCompare(){
+  if(state.compare.length<2) return;
+  const items = state.compare.map(id=>PRODUCTS.find(x=>x.id===id));
+  const allKeys = [...new Set(items.flatMap(p=>Object.keys(p.specs||{})))];
+  const modal = document.getElementById('compareModal');
+  modal.innerHTML = `
+    <div class="compare-head">
+      <h3 class="disp" style="font-size:22px; text-transform:uppercase; font-weight:700;">Compare Gear</h3>
+      <button class="close-btn" onclick="closeCompareModal()"><svg><use href="#ic-close"/></svg></button>
+    </div>
+    <table class="compare-table">
+      <thead><tr><th></th>${items.map(p=>`<th><div class="compare-prod-head"><div class="cph-visual">${prodVisual(p)}</div><b>${p.name}</b><span class="mono" style="font-size:12px; color:var(--scarlet); font-weight:700;">${formatINR(p.price)}</span></div></th>`).join('')}</tr></thead>
+      <tbody>
+        <tr><td>Rating</td>${items.map(p=>`<td>${starString(p.rating)} ${p.rating.toFixed(1)} (${p.reviews})</td>`).join('')}</tr>
+        <tr><td>Category</td>${items.map(p=>`<td>${p.cat}</td>`).join('')}</tr>
+        <tr><td>Stock</td>${items.map(p=>`<td>${p.stock==='low'?'Low Stock':'In Stock'}</td>`).join('')}</tr>
+        ${allKeys.map(k=>`<tr><td>${k}</td>${items.map(p=>`<td>${(p.specs && p.specs[k]) || '—'}</td>`).join('')}</tr>`).join('')}
+        <tr><td></td>${items.map(p=>`<td><button class="btn btn-primary btn-sm" onclick="addToCart(${p.id},1); pulseBadge('cartCount');"><span>Add to Cart</span></button></td>`).join('')}</tr>
+      </tbody>
+    </table>
+  `;
+  modal.classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCompareModal(){ document.getElementById('compareModal').classList.remove('open'); if(!isAnyOverlayOpen()) closeAllOverlaysBase(); }
+
+/* =========================================================
+   CART
+========================================================= */
+function addToCart(id, qty){
+  qty = qty || 1;
+  const existing = state.cart.find(c=>c.id===id);
+  if(existing) existing.qty += qty; else state.cart.push({id, qty});
+  renderCartCount(); renderCartDrawer();
+  showToast(`Added ${PRODUCTS.find(p=>p.id===id).name} to cart`);
+}
+function removeFromCart(id){ state.cart = state.cart.filter(c=>c.id!==id); renderCartCount(); renderCartDrawer(); }
+function changeQty(id, delta){
+  const item = state.cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) return removeFromCart(id);
+  renderCartCount(); renderCartDrawer();
+}
+function cartTotal(){ return state.cart.reduce((sum,c)=>{ const p=PRODUCTS.find(x=>x.id===c.id); return sum+p.price*c.qty; },0); }
+function cartCountTotal(){ return state.cart.reduce((s,c)=>s+c.qty,0); }
+function renderCartCount(){ const el=document.getElementById('cartCount'); const n=cartCountTotal(); el.textContent=n; el.classList.toggle('show', n>0); }
+function pulseBadge(elId){ const el = document.getElementById(elId); el.style.transform='scale(1.35)'; setTimeout(()=>{ el.style.transform=''; },220); }
+const FREE_SHIP_THRESHOLD = 4999;
+const SHIP_FEE = 149;
+function renderCartDrawer(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  if(state.cart.length===0){
+    body.innerHTML = `<div class="cart-empty"><svg><use href="#ic-empty"/></svg><h4>Your cart is empty</h4><p>Browse the armory to find your next loadout.</p></div>`;
+    foot.innerHTML = `<button class="btn" style="width:100%" onclick="closeCart()"><span>Continue Shopping</span></button>`;
+    return;
+  }
+  body.innerHTML = state.cart.map(c=>{
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    return `
+    <div class="cart-item">
+      <div class="cart-item-visual">${prodVisual(p)}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-top"><div><div class="cart-item-name">${p.name}</div><div class="cart-item-meta">${p.cat}${p.platform?(' · '+p.platform):''}</div></div><div class="item-price">${formatINR(p.price*c.qty)}</div></div>
+        <div class="cart-item-bottom">
+          <div class="qty-stepper"><button onclick="changeQty(${p.id},-1)"><svg><use href="#ic-minus"/></svg></button><span>${c.qty}</span><button onclick="changeQty(${p.id},1)"><svg><use href="#ic-plus"/></svg></button></div>
+          <button class="remove-btn" onclick="removeFromCart(${p.id})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const sub = cartTotal();
+  const shipping = sub>FREE_SHIP_THRESHOLD || sub===0 ? 0 : SHIP_FEE;
+  const total = sub+shipping;
+  foot.innerHTML = `
+    <div class="sum-row"><span>Subtotal</span><span>${formatINR(sub)}</span></div>
+    <div class="sum-row"><span>Shipping</span><span>${shipping===0?'Free':formatINR(shipping)}</span></div>
+    <div class="sum-row total"><span>Total</span><span>${formatINR(total)}</span></div>
+    <button class="btn btn-primary magnetic" style="width:100%; margin-top:16px;" onclick="startCheckout()"><span>Checkout</span></button>
+  `;
+}
+function openCart(){ renderCartDrawer(); document.getElementById('cartDrawer').classList.add('open'); document.getElementById('overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); if(!isAnyOverlayOpen()) closeAllOverlaysBase(); }
+
+/* =========================================================
+   TOAST
+========================================================= */
+function showToast(msg){
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className='toast';
+  t.innerHTML = `<svg><use href="#ic-check"/></svg>${msg}`;
+  wrap.appendChild(t);
+  setTimeout(()=>t.remove(), 3100);
+}
+
+/* =========================================================
+   CHECKOUT + MOCK PAYMENT GATEWAY (processing + OTP)
+========================================================= */
+function startCheckout(){
+  if(state.cart.length===0) return;
+  closeCart();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+  goStep(1);
+}
+function closeCheckout(){ document.getElementById('checkoutModal').classList.remove('open'); if(!isAnyOverlayOpen()) closeAllOverlaysBase(); }
+function goStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('step'+i).classList.toggle('active', i===n);
+    const dot = document.getElementById('dot'+i);
+    dot.classList.toggle('active', i===n);
+    dot.classList.toggle('done', i<n);
+  });
+  document.getElementById('checkoutModal').scrollTop = 0;
+  if(n===2) updateStep2Summary();
+}
+function fieldError(fieldId, isError){
+  document.getElementById(fieldId).classList.toggle('has-err', isError);
+  const input = document.getElementById(fieldId).querySelector('input');
+  if(input) input.classList.toggle('err', isError);
+}
+function validateStep1(){
+  let ok = true;
+  const first = document.getElementById('firstName').value.trim();
+  const last = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('shipEmail').value.trim();
+  const addr = document.getElementById('address').value.trim();
+  const city = document.getElementById('city').value.trim();
+  const zip = document.getElementById('zip').value.trim();
+  const phone = document.getElementById('phone').value.trim().replace(/\D/g,'');
+  fieldError('f-first', !first); if(!first) ok=false;
+  fieldError('f-last', !last); if(!last) ok=false;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  fieldError('f-email', !emailOk); if(!emailOk) ok=false;
+  fieldError('f-address', !addr); if(!addr) ok=false;
+  fieldError('f-city', !city); if(!city) ok=false;
+  fieldError('f-zip', !zip); if(!zip) ok=false;
+  const phoneOk = /^\d{10}$/.test(phone);
+  fieldError('f-phone', !phoneOk); if(!phoneOk) ok=false;
+  return ok;
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest('#step1') && e.target.closest('.co-nav')){
+    if(!validateStep1()){ e.stopImmediatePropagation(); return false; }
+  }
+}, true);
+function formatCard(el){
+  let v = el.value.replace(/\D/g,'').slice(0,16);
+  el.value = v.replace(/(.{4})/g,'$1 ').trim();
+  const brandEl = document.getElementById('cardBrand');
+  if(/^4/.test(v)) brandEl.textContent='VISA';
+  else if(/^5[1-5]/.test(v)) brandEl.textContent='MASTERCARD';
+  else if(/^3[47]/.test(v)) brandEl.textContent='AMEX';
+  else brandEl.textContent = v.length>0 ? 'CARD' : '';
+}
+function formatExpiry(el){
+  let v = el.value.replace(/\D/g,'').slice(0,4);
+  if(v.length>=3) v = v.slice(0,2)+'/'+v.slice(2);
+  el.value = v;
+}
+function validateStep2(){
+  let ok = true;
+  const num = document.getElementById('cardNumber').value.replace(/\s/g,'');
+  const name = document.getElementById('cardName').value.trim();
+  const exp = document.getElementById('expiry').value.trim();
+  const cvc = document.getElementById('cvc').value.trim();
+  const numOk = /^\d{13,16}$/.test(num);
+  fieldError('f-card', !numOk); if(!numOk) ok=false;
+  fieldError('f-cardname', !name); if(!name) ok=false;
+  let expOk = false;
+  const m = exp.match(/^(\d{2})\/(\d{2})$/);
+  if(m){
+    const mm = parseInt(m[1],10), yy = parseInt(m[2],10);
+    if(mm>=1 && mm<=12){
+      const now = new Date();
+      const curYY = now.getFullYear()%100, curMM = now.getMonth()+1;
+      if(yy>curYY || (yy===curYY && mm>=curMM)) expOk = true;
+    }
+  }
+  fieldError('f-exp', !expOk); if(!expOk) ok=false;
+  const cvcOk = /^\d{3,4}$/.test(cvc);
+  fieldError('f-cvc', !cvcOk); if(!cvcOk) ok=false;
+  return ok;
+}
+function updateStep2Summary(){
+  const sub = cartTotal();
+  const shipping = sub>FREE_SHIP_THRESHOLD || sub===0 ? 0 : SHIP_FEE;
+  document.getElementById('co2Sub').textContent = formatINR(sub);
+  document.getElementById('co2Ship').textContent = shipping===0?'Free':formatINR(shipping);
+  document.getElementById('co2Total').textContent = formatINR(sub+shipping);
+}
+let __otpTimerHandle = null;
+function placeOrder(){
+  if(!validateStep2()) return;
+  const btn = document.getElementById('payBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Processing…</span>';
+  document.getElementById('paymentProcessing').classList.add('show');
+  setTimeout(()=>{
+    document.getElementById('paymentProcessing').classList.remove('show');
+    const phone = document.getElementById('phone').value.trim().replace(/\D/g,'');
+    document.getElementById('otpPhoneMask').textContent = '••••' + (phone.slice(-2) || '10');
+    document.getElementById('otpOverlay').classList.add('show');
+    const boxes = document.querySelectorAll('.otp-box');
+    boxes.forEach(b=>b.value='');
+    boxes[0].focus();
+    startOtpTimer();
+    btn.disabled = false;
+    btn.innerHTML = '<span>Pay &amp; Place Order</span>';
+  }, 1700);
+}
+function startOtpTimer(){
+  let t = 30;
+  const timerEl = document.getElementById('otpTimer');
+  const wrap = document.getElementById('otpTimerWrap');
+  wrap.innerHTML = `Resend OTP in <span id="otpTimer">00:30</span>`;
+  if(__otpTimerHandle) clearInterval(__otpTimerHandle);
+  __otpTimerHandle = setInterval(()=>{
+    t--;
+    const mm = String(Math.floor(t/60)).padStart(2,'0');
+    const ss = String(t%60).padStart(2,'0');
+    const el = document.getElementById('otpTimer');
+    if(el) el.textContent = `${mm}:${ss}`;
+    if(t<=0){
+      clearInterval(__otpTimerHandle);
+      wrap.innerHTML = `<button onclick="startOtpTimer(); showToast('OTP resent');">Resend OTP</button>`;
+    }
+  },1000);
+}
+document.addEventListener('input', e=>{
+  if(!e.target.classList.contains('otp-box')) return;
+  e.target.value = e.target.value.replace(/\D/g,'').slice(0,1);
+  const i = parseInt(e.target.dataset.i,10);
+  if(e.target.value && i<5){ document.querySelector(`.otp-box[data-i="${i+1}"]`).focus(); }
+});
+document.addEventListener('keydown', e=>{
+  if(!e.target.classList.contains('otp-box')) return;
+  const i = parseInt(e.target.dataset.i,10);
+  if(e.key==='Backspace' && !e.target.value && i>0){ document.querySelector(`.otp-box[data-i="${i-1}"]`).focus(); }
+});
+function verifyOtp(){
+  const boxes = document.querySelectorAll('.otp-box');
+  const otp = Array.from(boxes).map(b=>b.value).join('');
+  if(otp.length<6){ showToast('Enter all 6 digits'); return; }
+  document.getElementById('otpOverlay').classList.remove('show');
+  document.getElementById('paymentProcessing').querySelector('h3').textContent = 'Confirming Order';
+  document.getElementById('paymentProcessing').querySelector('p').textContent = 'Payment verified — finalizing your order.';
+  document.getElementById('paymentProcessing').classList.add('show');
+  if(__otpTimerHandle) clearInterval(__otpTimerHandle);
+  setTimeout(()=>{
+    document.getElementById('paymentProcessing').classList.remove('show');
+    document.getElementById('paymentProcessing').querySelector('h3').textContent = 'Processing Payment';
+    document.getElementById('paymentProcessing').querySelector('p').textContent = "Contacting your bank for verification — please don't close this window.";
+    finalizeOrder();
+  }, 1100);
+}
+function finalizeOrder(){
+  const first = document.getElementById('firstName').value.trim();
+  const email = document.getElementById('shipEmail').value.trim();
+  const orderId = 'ATK-' + Math.floor(100000+Math.random()*899999);
+  document.getElementById('confirmName').textContent = first ? `, ${first}` : '';
+  document.getElementById('confirmEmail').textContent = email;
+  document.getElementById('orderId').textContent = 'Order ' + orderId;
+  const sub = cartTotal();
+  const shipping = sub>FREE_SHIP_THRESHOLD ? 0 : SHIP_FEE;
+  let itemsHtml = state.cart.map(c=>{
+    const p = PRODUCTS.find(x=>x.id===c.id);
+    return `<div class="co-mini-item"><span>${p.name} × ${c.qty}</span><span>${formatINR(p.price*c.qty)}</span></div>`;
+  }).join('');
+  document.getElementById('confirmSummary').innerHTML = itemsHtml + `<div class="co-summary-row total" style="margin-top:10px;"><span>Total paid</span><span>${formatINR(sub+shipping)}</span></div>`;
+  goStep(3);
+  state.cart = [];
+  renderCartCount();
+}
+function resetCheckoutForm(){
+  ['firstName','lastName','shipEmail','address','city','zip','phone','cardNumber','cardName','expiry','cvc'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.value='';
+  });
+  ['f-first','f-last','f-email','f-address','f-city','f-zip','f-phone','f-card','f-cardname','f-exp','f-cvc'].forEach(id=>fieldError(id,false));
+  document.getElementById('cardBrand').textContent='';
+  goStep(1);
+}
+
+/* =========================================================
+   MOBILE MENU / NEWSLETTER
+========================================================= */
+function toggleMobileMenu(open){ document.getElementById('mobileMenu').classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : ''; }
+function subscribeNews(e){
+  e.preventDefault();
+  const note = document.getElementById('newsNote');
+  note.classList.add('show');
+  document.getElementById('newsEmail').value='';
+  setTimeout(()=>note.classList.remove('show'), 4000);
+}
+
+/* =========================================================
+   KEYBOARD + SCROLL REVEAL
+========================================================= */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeAllOverlays(); closeBottomSheet(); toggleMobileMenu(false); } });
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+},{threshold:0.12});
+
+/* =========================================================
+   INIT
+========================================================= */
+function init(){
+  renderSidebar();
+  renderTicker();
+  renderGridWithSkeleton(1000);
+  renderCartCount();
+  renderWishCount();
+  renderCompareBar();
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+init();
+</script>
+</body>
+</html>
